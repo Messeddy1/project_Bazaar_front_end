@@ -28,7 +28,7 @@ export default function PasswordReset() {
     e.preventDefault();
     try {
       await resetPassword(values);
-      toast.success("Password reset link sent to your email");
+      toast.success("password has been change")
       navigate("/login");
     } catch (error) {
       toast.error("Password reset failed");
