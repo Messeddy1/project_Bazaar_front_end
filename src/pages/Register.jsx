@@ -190,7 +190,7 @@ export default function Register() {
           >
             {isLoading ? <Spinner /> : "Sign up"}
           </button>
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col sm:flex-row justify-between items-center text-sm mt-2 space-y-2 sm:space-y-0">
             <p className="relative inline-block text-sm text-pribg-primary hover:text-third">
               Have account?
               <Link to={"/login"} className="underline" href="#">

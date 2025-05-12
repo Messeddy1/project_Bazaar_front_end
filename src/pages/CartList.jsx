@@ -5,7 +5,7 @@ import {
   useRemoveFrocartlistMutation,
   useUpdateCartlistMutation,
 } from "../store/Api/CartlistApi";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "../components/ui/Image";
 import { toast } from "react-toastify";
 export default function CartList() {
@@ -38,7 +38,6 @@ export default function CartList() {
       await refetch();
     } catch (error) {
       toast.error("Failed to update Your Cart");
-      
     }
   };
   const handleRemove = async (id) => {
@@ -50,117 +49,118 @@ export default function CartList() {
     }
   };
   return (
-    <div className="max-h-screen p-5 overflow-x-auto ">
-      <table className="min-w-full divide-y  text-sm text-left text-light">
-        <thead className="text-xs text-third uppercase bg-secondary">
-          <tr>
-            <th scope="col" className="px-6 py-3">
-              Product Details
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Quantity
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Price
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Total
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Action
-            </th>
-          </tr>
-        </thead>
-        <tbody className="bg-secondary">
-          {cartList.length > 0 ? (
-            cartList.map((item) => (
-              <tr key={item.id} className="border-b">
-                <td className="px-6 py-3 flex items-center gap-2">
-                  <Image
-                    source={item.product.images[0].images}
-                    altitude={item.product.name}
-                    className="w-12 h-12 rounded"
-                  />
-                  <span>{item.product.name}</span>
-                  <span className="text-xs text-light opacity-80">
-                    {item.product.category.name}
-                  </span>
-                  {item.color && (
-                    <Fragment>
-                      <span>color:</span>
-                      <span
-                        style={{ background: item.color.hex_code }}
-                        className="h-8 w-8 rounded-full border"
-                      ></span>
-                    </Fragment>
+    <div className=" py-10 px-2 md:px-0">
+      <div className="container-fluid mx-auto">
+        <div className="row flex justify-center">
+          <div className="col-lg-10 offset-lg-1 w-full md:w-5/6 lg:w-4/5">
+            <div className=" bg-white rounded shadow p-4">
+              <div className=" text-2xl font-semibold mb-4">
+                Shopping Cart
+                <small className="ml-2 text-base text-gray-500">
+                  ({cartList.length} item{cartList.length !== 1 && "s"} in your cart)
+                </small>
+              </div>
+              <div className="">
+                <ul className="   bg-white">
+                  {cartList.length > 0 ? (
+                    cartList.map((item) => (
+                      <li className=" clearfix flex flex-col md:flex-row items-start md:items-center p-4 border-b last:border-b-0" key={item.id}>
+                        <div className=" w-32 h-32 flex-shrink-0 mr-4 mb-4 md:mb-0">
+                          <Link to={`/product/details/${item.product.id}`}>
+                            <Image
+                              source={item.product.images[0].images}
+                              altitude={item.product.name}
+                              className="w-full h-full object-cover rounded"
+                            />
+                          </Link>
+                        </div>
+                        <div className=" flex flex-col md:flex-row flex-1 justify-between w-full">
+                          <div className="cart_item_name  mb-2 md:mb-0 md:ml-6">
+                            <div className=" text-gray-500">Name</div>
+                            <div className=" text-lg">{item.product.name}</div>
+                            <div className="text-xs text-gray-400">{item.product.category.name}</div>
+                          </div>
+                          {item.color && (
+                            <div className="  mb-2 md:mb-0 md:ml-6">
+                              <div className=" text-gray-500">Color</div>
+                              <div className=" flex items-center">
+                                <span
+                                  style={{ backgroundColor: item.color.hex_code }}
+                                  className="inline-block w-5 h-5 rounded-full border mr-2"
+                                ></span>
+                                {item.color.name}
+                              </div>
+                            </div>
+                          )}
+                          {item.size && (
+                            <div className="  mb-2 md:mb-0 md:ml-6">
+                              <div className=" text-gray-500">Size</div>
+                              <div className="">{item.size.name}</div>
+                            </div>
+                          )}
+                          <div className="  mb-2 md:mb-0 md:ml-6">
+                            <div className=" text-gray-500">Quantity</div>
+                            <input
+                              onChange={(e) => handaleQuantity(e, item.id)}
+                              className=" w-16 border rounded p-1 text-center"
+                              type="number"
+                              name="quantity"
+                              defaultValue={item.quantity}
+                              id="quantity"
+                              min={1}
+                              max={item.product.quantity}
+                            />
+                          </div>
+                          <div className="  mb-2 md:mb-0 md:ml-6 text-right">
+                            <div className=" text-gray-500">Price</div>
+                            <div className="">{item.product.price_after_discount} MAD</div>
+                          </div>
+                          <div className="  md:ml-6 text-right">
+                            <div className=" text-gray-500">Total</div>
+                            <div className="">
+                              {(item.product.price_after_discount * item.quantity).toFixed(2)} MAD
+                            </div>
+                          </div>
+                          <div className="  md:ml-6 text-right">
+                            <button
+                              onClick={() => handleRemove(item.id)}
+                              className="text-red-500 hover:text-red-700 ml-2"
+                              title="Remove"
+                            >
+                              <Trash />
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                    ))
+                  ) : (
+                    <li className=" p-4 text-center text-gray-500">Your cart is empty</li>
                   )}
-                  {item.size && (
-                    <span className="text-xs text-light opacity-80">
-                      Size: {item.size.name}
-                    </span>
-                  )}
-                </td>
-                <td className="px-6 py-3 ">
-                  <input
-                    onChange={(e) => handaleQuantity(e, item.id)}
-                    className="w-11 border-2 p-1"
-                    type="number"
-                    name="quantity"
-                    defaultValue={item.quantity}
-                    id="quantity"
-                    min={1}
-                    max={item.product.quantity}
-                  />
-                </td>
-                <td className="px-6 py-3">
-                  {item.product.price_after_discount} MAD
-                </td>
-                <td className="px-6 py-3">
-                  {(item.product.price_after_discount * item.quantity).toFixed(
-                    2
-                  )}{" "}
-                  MAD
-                </td>
-                <td className="px-6 py-3">
-                  <button
-                    onClick={() => handleRemove(item.id)}
-                    className="text-red-500 hover:text-red-700"
+                </ul>
+              </div>
+              <div className=" mt-8 flex justify-end items-center    bg-white px-4 py-3">
+                <div className=" text-gray-500 mr-4">Order Total:</div>
+                <div className=" text-xl font-semibold">{totalPrice} MAD</div>
+              </div>
+              <div className=" mt-8 flex flex-col md:flex-row justify-end gap-4">
+                <Link
+                  to="/store"
+                  className="button  border border-gray-400 text-gray-500 bg-white px-8 py-2 rounded hover:border-primary hover:text-primary transition"
+                >
+                  Continue Shopping
+                </Link>
+                {cartList.length > 0 && (
+                  <Link
+                    to="/delivery-address"
+                    className="button  bg-green-700 text-white px-8 py-2 rounded hover:opacity-80 transition"
                   >
-                    <Trash />
-                  </button>
-                </td>
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan="5" className="px-6 py-3 text-center text-light">
-                Your cart is empty
-              </td>
-            </tr>
-          )}
-        </tbody>
-        <tfoot>
-          <tr className="bg-secondary font-semibold">
-            <td colSpan="4" className="px-6 py-3 text-right">
-              Total:
-            </td>
-            <td className="px-6 py-3">{totalPrice} MAD</td>
-          </tr>
-        </tfoot>
-      </table>
-
-      <div className="mt-4 flex justify-between">
-        <Link to="/store" className="bg-red-600 text-white px-4 py-2 rounded">
-          Continue Shopping
-        </Link>
-        {cartList.length > 0 && (
-          <Link
-            to={"/delivery-address"}
-            className="bg-green-600 text-white px-4 py-2 rounded"
-          >
-            Checkout
-          </Link>
-        )}
+                    Checkout
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

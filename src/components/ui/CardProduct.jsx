@@ -13,6 +13,7 @@ import {
 import Spinner from "./Spinner";
 import { useSelector } from "react-redux";
 import { selectUser } from "../../store/AuthSlice";
+import { toast } from "react-toastify";
 
 const CardProduct = ({ product }) => {
   const { user } = useSelector(selectUser);
@@ -45,7 +46,7 @@ const CardProduct = ({ product }) => {
       await addToWishList(formdata);
       await refetch();
     } catch (error) {
-      console.error(error);
+      toast.error("Something went wrong");
     }
   };
 
@@ -127,7 +128,6 @@ const CardProduct = ({ product }) => {
         
         <button
           type="button"
-          to={`/product/details/${product.id}`}
           className="w-full  bg-primary  text-white py-2 rounded-md mt-2 cursor-pointer "
         >
           {"Show details"}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import MoroccanArtisansAtWork from "/src/assets/images/Moroccan artisans at work.webp"; // تأكد من اسم الملف الصحيح
+import MoroccanArtisansAtWork from "/src/assets/images/Moroccan artisans at work.webp"; 
 
 export default function Banner() {
   return (

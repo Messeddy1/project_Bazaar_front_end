@@ -129,8 +129,8 @@ const ProductDetails = () => {
   }
 
   return (
-    <div className="max-w-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-5 bg-primary text-light min-h-screen">
-      <div className="flex flex-col lg:flex-row gap-8">
+    <div className="max-w-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-5 bg-primary text-secondary min-h-screen">
+      <div className="flex flex-col lg:flex-row gap-8 bg-white p-5 rounded-md shadow-lg text-primary">
         <div className="lg:w-2/3">
           <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-lg ">
             <Image
@@ -166,17 +166,17 @@ const ProductDetails = () => {
         </div>
 
         <div className="lg:w-1/3 lg:p-5 lg:border-s-2 ">
-          <p className="mt-4 text-lg text-light">
+          <p className="mt-4 text-lg text-secondary">
             {oneProduct && oneProduct.category && oneProduct.category.name}
           </p>
-          <h1 className="text-3xl font-bold text-light">{oneProduct.name}</h1>
+          <h1 className="text-3xl font-bold text-secondary">{oneProduct.name}</h1>
           <div className="mt-4">
             <div className="flex items-center">
-              <span className="text-2xl font-bold text-light">
+              <span className="text-2xl font-bold text-secondary">
                 ${oneProduct.price_after_discount}
               </span>
 
-              <span className="ml-2 text-lg text-light line-through">
+              <span className="ml-2 text-lg text-secondary line-through">
                 ${oneProduct.price}
               </span>
             </div>
@@ -202,7 +202,7 @@ const ProductDetails = () => {
           </div>
           {(oneProduct.colors && oneProduct.colors.length) > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-medium text-light">Color</h3>
+              <h3 className="text-sm font-medium text-secondary">Color</h3>
               <div className="flex space-x-2 mt-2">
                 {oneProduct.colors.map((color) => (
                   <button
@@ -220,7 +220,7 @@ const ProductDetails = () => {
           )}
           {oneProduct.sizes && oneProduct.sizes.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-medium text-light">Size</h3>
+              <h3 className="text-sm font-medium text-secondary">Size</h3>
               <div className="grid grid-cols-4 gap-2 mt-2">
                 {oneProduct.sizes.map((size) => (
                   <button
@@ -228,8 +228,8 @@ const ProductDetails = () => {
                     onClick={() => setSelectedSize(size.id)}
                     className={`py-2 text-sm font-medium rounded-md ${
                       selectedSize === size.id
-                        ? "bg-secondary text-light"
-                        : "bg-light text-dark"
+                        ? "bg-primary text-secondary"
+                        : "bg-secondary text-primary"
                     }`}
                   >
                     {size.name}
@@ -239,7 +239,7 @@ const ProductDetails = () => {
             </div>
           )}
           <div className="mt-6">
-            <h3 className="text-sm font-medium text-light">Quantity</h3>
+            <h3 className="text-sm font-medium text-secondary">Quantity</h3>
             <div className="flex items-center mt-2">
               <button
                 onClick={() => handleQuantityChange("decrement")}
@@ -262,7 +262,7 @@ const ProductDetails = () => {
               <button
                 type="button"
                 onClick={() => handaleAddToCart(quantity, oneProduct.id)}
-                className={`w-full py-3 px-8 rounded-md text-light font-medium ${
+                className={`w-full py-3 px-8 rounded-md text-primary font-medium ${
                   oneProduct.quantity > 0
                     ? "bg-secondary  cursor-pointer"
                     : "bg-gray-400 cursor-not-allowed"
@@ -295,14 +295,14 @@ const ProductDetails = () => {
                   <Spinner spinnerClassName={"w-4 h-4"} />
                 ) :      isProductInWishList(oneProduct.id) ? (
                   <Fragment>
-                    <span className="text-sm me-2 font-medium text-light">
+                    <span className="text-sm me-2 font-medium text-primary">
                       Remove from Wishlist
                     </span>
                     <Heart className={"text-red-600 text-3xl rounded-full "} />
                   </Fragment>
                 ) : (
                   <Fragment>
-                    <span className="text-sm me-2  font-medium text-light">
+                    <span className="text-sm me-2  font-medium text-primary">
                       Add to Wishlist
                     </span>
                     <i
@@ -319,12 +319,12 @@ const ProductDetails = () => {
           <div className="mt-8">
             <button
               onClick={() => setIsDescExpanded(!isDescExpanded)}
-              className="text-sm font-medium text-light"
+              className="text-sm font-medium text-secondary"
             >
               Description {isDescExpanded ? "▼" : "▶"}
             </button>
             {isDescExpanded && (
-              <p className="mt-2 text-sm text-light">
+              <p className="mt-2 text-sm text-secondary">
                 {oneProduct.description}
               </p>
             )}
@@ -332,14 +332,14 @@ const ProductDetails = () => {
         </div>
       </div>
 
-      <div className="mt-16">
+      <div className="mt-16 ">
         <ReviewForm onSubmit={handelSubmit} />
         {oneProduct.reviews && oneProduct.reviews.length > 0 && (
           <Fragment>
-            <h2 className="text-2xl font-bold text-light">Customer Reviews</h2>
+            <h2 className="text-2xl font-bold text-secondary">Customer Reviews</h2>
             <div className="mt-6 space-y-6">
               {oneProduct.reviews.map((review) => (
-                <div key={review.id} className="border-b pb-6">
+                <div key={review.id} className="border-b bg-secondary rounded-md shadow-2xl p-6">
                   <div className="flex items-center">
                     <div className="flex items-center">
                       {[...Array(5)].map((_, i) => (
@@ -352,11 +352,11 @@ const ProductDetails = () => {
                         </span>
                       ))}
                     </div>
-                    <p className="ml-2 text-sm font-medium text-light">
+                    <p className="ml-2 text-sm font-medium text-primary">
                       {review.user.first_name}
                     </p>
                   </div>
-                  <p className="mt-2 text-light">{review.comment}</p>
+                  <p className="mt-2 text-primary">{review.comment}</p>
                 </div>
               ))}
             </div>

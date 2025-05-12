@@ -18,7 +18,7 @@ export default function Store() {
     sort,
     orderBy,
     category_id,
-    per_page: 10,
+    per_page: 12,
   });
   const handalchangSearch = (search) => {
     setSearch(search);

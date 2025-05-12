@@ -15,7 +15,7 @@ const ReviewForm = ({ onSubmit }) => {
     setComment("");
   };
   return (
-    <div className="w-full mb-5  p-4 bg-secondary shadow-md rounded-lg">
+    <div className="w-full mb-5  p-4 bg-white shadow-md rounded-lg">
       <h2 className="text-2xl text-primary font-semibold mb-4">
         Leave a Review
       </h2>
