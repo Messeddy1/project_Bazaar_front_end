@@ -31,21 +31,31 @@ export const FormCreateProducts = ({
   const submitColor = (e) => {
     e.preventDefault();
     colorchnage(colors);
-
   };
-  const handalesize =(size)=>{
+  const handalesize = (size) => {
     onSizeChange(size);
-  }
+  };
+
+  // Custom color for button and border
+  const accentColor = "#d4a373";
+
   return (
     <form
       id="productForm"
       encType="multipart/form-data"
       onSubmit={handleSubmit}
-      className="mt-6 mb-0 space-y-4 p-4 shadow-lg sm:p-6 lg:p-8 bg-light rounded-lg"
+      className="mt-6 mb-0 space-y-4 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-2xl bg-white"
+      style={{
+        background: "#fff",
+        border: `1.5px solid ${accentColor}`,
+        maxWidth: "100%",
+      }}
     >
-      <h3 className="text-center text-xl font-bold text-primary">{title}</h3>
+      <h3 className="text-center text-xl font-bold" style={{ color: accentColor }}>
+        {title}
+      </h3>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
           <label className="text-sm font-normal text-dark" htmlFor="name">
             Name of Product
@@ -54,13 +64,14 @@ export const FormCreateProducts = ({
             id="name"
             onChange={handleChange}
             type="text"
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             placeholder="Name"
             name="name"
             value={FormProduct.name || ""}
           />
-          {isError && (
-            <p className="text-sm text-red-500">{error?.data?.errors?.name}</p>
+          {(isError && error.data && error.data.errors) && (
+            <p className="text-sm text-red-500">{error.data.errors.name}</p>
           )}
         </div>
 
@@ -74,12 +85,13 @@ export const FormCreateProducts = ({
             name="price"
             onChange={handleChange}
             type="number"
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             placeholder="300 MAD"
             value={FormProduct.price || ""}
           />
-          {isError && (
-            <p className="text-sm text-red-500">{error?.data?.errors?.price}</p>
+          {(isError && error.data && error.data.errors) && (
+            <p className="text-sm text-red-500">{error.data.errors.price}</p>
           )}
         </div>
 
@@ -92,20 +104,21 @@ export const FormCreateProducts = ({
             name="quantity"
             onChange={handleChange}
             type="number"
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             placeholder="1"
             min={1}
             value={FormProduct.quantity || 1}
           />
-          {isError && (
+          {(isError && error.data && error.data.errors) && (
             <p className="text-sm text-red-500">
-              {error?.data?.errors?.quantity}
+              {error.data.errors.quantity}
             </p>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="text-sm font-normal text-dark" htmlFor="discount">
             Do you want to add a discount?
@@ -114,7 +127,8 @@ export const FormCreateProducts = ({
             onChange={handleChange}
             id="discount"
             type="range"
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             max={90}
             min={0}
             step={5}
@@ -131,7 +145,8 @@ export const FormCreateProducts = ({
             Select Category
           </label>
           <select
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             name="category_id"
             id="category"
             onChange={handleChange}
@@ -148,51 +163,52 @@ export const FormCreateProducts = ({
                 </option>
               ))}
           </select>
-          {isError && (
+          {(isError && error.data && error.data.errors.category_id) && (
             <p className="text-sm text-red-500">
-              {error?.data?.errors?.category_id}
+              {error.data.errors.category_id}
             </p>
           )}
         </div>
       </div>
 
       {/* Description */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
-          {" "}
           <label className="text-sm font-normal text-dark" htmlFor="product">
             Description of Product
           </label>
           <textarea
             onChange={handleChange}
-            className="w-full rounded-lg border-light p-4 text-sm"
+            className="w-full rounded-lg p-4 text-sm"
+            style={{ border: `1.5px solid ${accentColor}` }}
             placeholder="Description"
             name="description"
             id="product"
             value={FormProduct.description || ""}
           />
-          {isError && (
+          {(isError && error.data.errors && error.data.errors.description) && (
             <p className="text-sm text-red-500">
-              {error?.data?.errors?.description}
+              {error.data.errors.description}
             </p>
           )}
         </div>
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {(FormProduct.colors?.length > 0 ? FormProduct.colors : colors).map(
               (color, index) => (
-                <div key={index} className="mb-2 relative ">
+                <div key={index} className="mb-2 relative flex items-center">
                   <label className="mr-2">Color {index + 1}:</label>
                   <input
                     type="color"
                     value={color.hex_code || color}
                     onChange={(e) => handleColorChange(index, e)}
                     className="w-10 h-10"
+                    style={{ border: `1.5px solid ${accentColor}` }}
                   />
                   <button
                     type="button"
                     onClick={() => deleteColor(index)}
-                    className="absolute top-0 -right-1 bg-red-600 text-light text-xs rounded-full px-1 py-0"
+                    className="absolute top-0 -right-1 bg-red-600 text-white text-xs rounded-full px-1 py-0"
                   >
                     X
                   </button>
@@ -204,25 +220,28 @@ export const FormCreateProducts = ({
           <button
             type="button"
             onClick={addColorInput}
-            className="mt-2 p-2 bg-primary rounded-md text-light"
+            className="mt-2 p-2 rounded-md text-white"
+            style={{ background: accentColor }}
           >
             Add another color
           </button>
           <button
-            className="bg-primary ms-2 text-sm py-2 px-4 rounded-md text-light"
+            className="ms-2 text-sm py-2 px-4 rounded-md text-white"
+            style={{ background: accentColor }}
             onClick={(e) => submitColor(e)}
           >
             Submit
           </button>
         </div>
         <div>
-        <SelectTags size={handalesize} defaultSizes={FormProduct.sizes}/>
+          <SelectTags size={handalesize} defaultSizes={FormProduct.sizes} />
         </div>
       </div>
 
       <button
         type="submit"
-        className="block w-full cursor-pointer rounded-lg bg-primary px-5 py-3 text-sm font-medium text-light"
+        className="block w-full cursor-pointer rounded-lg px-5 py-3 text-sm font-medium text-white"
+        style={{ background: accentColor }}
       >
         {isLoading ? <Spinner /> : "Add Product"}
       </button>

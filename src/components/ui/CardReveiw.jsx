@@ -28,7 +28,9 @@ export default function CardReveiw({ review }) {
         </div>
 
         <p className="mt-0.5 text-lg font-medium text-light">
-          {review.user.first_name} {review.user.last_name}
+     {
+        review.user ?` ${review.user.first_name +" "+ review.user.last_name}` : "Anonymous"
+     }
         </p>
       </div>
 

@@ -58,7 +58,7 @@ const CardProduct = ({ product }) => {
         <div className="relative aspect-square">
           <Image
             source={
-              (product.images[0].images && product.images[0].images) || ""
+        (product.images[0].images && product.images[0].images) || ""
             }
             altitude={product.name}
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -99,7 +99,7 @@ const CardProduct = ({ product }) => {
               </Fragment>
             ) : (
               <span className="text-dark font-bold">
-                ${product.price.toFixed(2)}
+                ${product.price}
               </span>
             )}
           </div>
@@ -139,7 +139,9 @@ const CardProduct = ({ product }) => {
       {product.quantity === 0 ? (
         <SoldOutTag />
       ) : (
-        <SaveTage discount={product.discount} />
+        product.discount > 0 && (
+          <SaveTage discount={product.discount} />
+        )
       )}
     </div>
   );

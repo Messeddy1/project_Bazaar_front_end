@@ -23,21 +23,24 @@ export default function Orders() {
       setOrders(allOrders.orders.data);
       setLastPage(allOrders.orders.last_page);
       setCurrentPage(allOrders.orders.current_page);
-
     }
   }, [allOrders]);
   const handalchangSearch = (search) => {
     setSearch(search);
   };
 
-
   return (
     <div className="min-h-screen p-5">
-      <div className=" overflow-x-auto">
+      <div className="overflow-x-auto">
         <SearchInputs onChangeInput={handalchangSearch} />
         <form className="mb-5 w-50 ">
           <select
-            className="w-full rounded-lg outline-0 py-4 px-2   cursor-pointer bg-light text-sm shadow-xs"
+            className="w-full rounded-lg outline-0 py-4 px-2 cursor-pointer text-sm shadow-xs"
+            style={{
+              background: "#fff",
+              color: "#364153",
+              border: "1px solid #d4a373",
+            }}
             name="sort"
             id="sort"
             onChange={(e) => setSort(e.target.value)}
@@ -49,8 +52,14 @@ export default function Orders() {
           </select>
         </form>
 
-        <table className="min-w-full divide-y text-sm text-left text-primary">
-          <thead className="text-xs text-third uppercase bg-secondary">
+        <table
+          className="min-w-full divide-y text-sm text-left shadow-2xl rounded"
+   
+        >
+          <thead
+            className="text-xs uppercase bg-secondary text-white"
+
+          >
             <tr>
               <th scope="col" className="px-6 py-3">
                 #
@@ -58,7 +67,7 @@ export default function Orders() {
               <th scope="col" className="px-6 py-3">
                 User Email
               </th>
-              <th className=" px-4 py-2">User Name</th>
+              <th className="px-4 py-2">User Name</th>
               <th scope="col" className="px-6 py-3">
                 Total
               </th>
@@ -75,24 +84,31 @@ export default function Orders() {
                 City
               </th>
               <th scope="col" className="px-6 py-3">
-              Address
+                Address
               </th>
               <th scope="col" className="px-6 py-3">
-              Phone Number
+                Phone Number
               </th>
               <th scope="col" className="px-6 py-3">
-              ZIP
+                ZIP
               </th>
             </tr>
           </thead>
           <tbody>
             {orders &&
               orders.map((order, index) => (
-                <tr key={index} className="text-primary bg-secondary">
+                <tr className="bg-white hover:bg-primary   hover:text-white transition"
+                  key={index}
+                >
                   <td className="px-6 py-3">{order.id}</td>
-                  <td className="px-6 py-3">{order.user.email}</td>
-                  <td className="px-6 py-3">{order.user.first_name} {order.user.last_name}</td>  
-
+                  <td className="px-6 py-3">
+                    {order.user ? order.user.email : "NotFound"}
+                  </td>
+                  <td className="px-6 py-3">
+                    {order.user
+                      ? order.user.first_name + " " + order.user.last_name
+                      : "NotFound"}
+                  </td>
                   <td className="px-6 py-3">{order.totale_price} MAD</td>
                   <td className="px-6 py-3">
                     {moment(order.updated_at).format("YYYY/MM/DD HH:mm:ss")}
@@ -115,25 +131,42 @@ export default function Orders() {
           <button
             className={`px-4 py-2 border rounded ${
               currentPage === 1
-                ? "bg-gray-300 cursor-not-allowed"
-                : "bg-blue-500 text-white"
+                ? "cursor-not-allowed"
+                : ""
             }`}
+            style={{
+              background: currentPage === 1 ? "#f7f6f3" : "#364153",
+              color: currentPage === 1 ? "#b0b0b0" : "#fff",
+              borderColor: "#d4a373",
+            }}
             onClick={() => setCurrentPage(currentPage - 1)}
             disabled={currentPage === 1}
           >
             Previous
           </button>
 
-          <span className="px-4 py-2 border bg-gray-100">
+          <span
+            className="px-4 py-2 border"
+            style={{
+              background: "#f7f6f3",
+              color: "#364153",
+              borderColor: "#d4a373",
+            }}
+          >
             {currentPage} / {lastPage}
           </span>
 
           <button
             className={`px-4 py-2 border rounded ${
               currentPage === lastPage
-                ? "bg-gray-300 cursor-not-allowed"
-                : "bg-blue-500 text-white"
+                ? "cursor-not-allowed"
+                : ""
             }`}
+            style={{
+              background: currentPage === lastPage ? "#f7f6f3" : "#364153",
+              color: currentPage === lastPage ? "#b0b0b0" : "#fff",
+              borderColor: "#d4a373",
+            }}
             onClick={() => setCurrentPage(currentPage + 1)}
             disabled={currentPage === lastPage}
           >

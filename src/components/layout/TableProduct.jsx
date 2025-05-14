@@ -14,7 +14,7 @@ export default function TableProduct({products=[],openModal,currentPage,lastPage
 
   return (
     <div className="overflow-auto">
-    <table className="min-w-full divide-y text-sm text-left text-primary">
+    <table className="min-w-full divide-y  text-sm text-center text-primary">
       <thead className="text-xs text-third uppercase bg-secondary">
         <tr>
           <th scope="col" className="px-6 py-3">
@@ -55,7 +55,7 @@ export default function TableProduct({products=[],openModal,currentPage,lastPage
           products.map((product) => (
             <tr
               key={product.id}
-              className="bg-secondary border-b border-light hover:bg-secondary"
+              className="bg-white border-b border-primary text-secondary hover:text-white shadow-2xl hover:bg-secondary"
             >
               <td className="px-6 py-4">{product.id}</td>
               <td className="px-6 py-4">{product.name}</td>
@@ -63,7 +63,7 @@ export default function TableProduct({products=[],openModal,currentPage,lastPage
               <td className="px-6 py-4">
                 {product.price_after_discount} MAD
               </td>
-              <td className="px-6 py-4">{product.discount} %</td>
+              <td className="px-6 py-4">{product.discount === null ? "0" : product.discount } %</td>
               <td className="px-6 py-4">{product.quantity}</td>
               <td className="px-6 py-4">
                 <Link

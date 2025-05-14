@@ -47,9 +47,9 @@ export default function EditViewImages() {
     }
   };
   return (
-    <div className="min-h-screen my-5 p-5 ">
+    <div className="min-h-screen p-5 ">
       <FormContianer>
-        <form id="imageForm" onSubmit={handaleSubmit} className="bg-secondary p-6 rounded-lg">
+        <form id="imageForm" onSubmit={handaleSubmit} className="bg-white shadow-2xl p-6 rounded-lg">
           <h2 className="text-2xl font-bold text-primary text-center mb-6">
             Add Product Images
           </h2>
@@ -63,7 +63,7 @@ export default function EditViewImages() {
             <input
               type="file"
               id="photo"
-              className="w-full rounded-lg border-secondary p-4 pe-12 text-sm shadow-xs"
+              className="w-full rounded-lg border mb-3 border-secondary p-4 pe-12 text-sm shadow-xs"
               name="photo"
               accept="image/*"
               multiple

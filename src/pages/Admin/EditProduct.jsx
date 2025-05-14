@@ -96,7 +96,7 @@ export default function EditProduct() {
     setSizes(size);
   };
   return (
-    <div className="p-5 mt-5">
+    <div className="p-5 ">
       <FormCreateProducts
         handleSubmit={handleSubmit}
         handleChange={handleChange}

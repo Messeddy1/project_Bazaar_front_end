@@ -1,4 +1,3 @@
-
 import Edit from "../../components/common/Icons/Edit";
 import Trash from "../../components/common/Icons/Trash";
 import Button from "../../components/ui/Button";
@@ -23,6 +22,7 @@ export default function Users() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState(null);
+
   useEffect(() => {
     document.title = "Dashboard | Users - BAZAAR";
     if (allUsers) {
@@ -61,120 +61,128 @@ export default function Users() {
   const handleConfirmDelete = async () => {
     if (selectedUserId) {
       try {
-         await deleteProfile(selectedUserId);
+        await deleteProfile(selectedUserId);
         closeModal();
         toast.success("User deleted successfully");
       } catch (error) {
-        toast.error("somthing wrong!")
-       
+        toast.error("somthing wrong!");
       }
     }
     return;
   };
+
   return (
-    <div className="shadow-md overflow-x-auto h-screen  p-5">
-      <ModalConfirmation
-        isOpen={isModalOpen}
-        onClose={closeModal}
-        onConfirm={handleConfirmDelete}
-        name={selectedUserId ? selectedUserId : ""}
-      />
-      <UserRoleModal
-        isOpen={isRoleModalOpen}
-        onClose={handleCloseModal}
-        userId={selectedUserId}
-        onRoleChange={handleRoleChange}
-      />
-      <table className="min-w-full divide-y text-sm text-left text-primary">
-        <thead className="text-xs text-third uppercase bg-secondary">
-          <tr>
-            <th scope="col" className="px-6 py-3">
-              ID
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Name
-            </th>
-            <th scope="col" className="px-6 py-3">
-              email
-            </th>
-            <th scope="col" className="px-6 py-3">
-              role
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Created At
-            </th>
-            <th scope="col" className="px-6 py-3">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {users &&
-            users.length &&
-            users.map((user) => (
-              <tr
-                key={user.id}
-                className="bg-secondary border-b border-gray-200 hover:bg-secondary"
-              >
-                <td className="px-6 py-4">{user.id} </td>
-                <td className="px-6 py-4">
-                  {user.first_name} {user.last_name}{" "}
-                </td>
-                <td className="px-6 py-4">{user.email}</td>
-                <td className="px-6 py-4"> {user.role}</td>
-                <td className="px-6 py-4">
-                  {moment(user.created_at).format("YYYY-MM-DD HH:mm:ss")}
-                </td>
-
-                <td className="px-6 py-4 flex items-center space-x-1">
-                  <Button
-                    onClick={() => handleOpenModal(user.id)}
-                    text={<Edit />}
-                    className={
-                      "cursor-pointer bg-green-500 text-secondary rounded-sm text-sm py-1 px-2"
-                    }
-                  />
-
-                  <Button
-                    onClick={() => openModal(user.id)}
-                    text={<Trash />}
-                    className={
-                      "cursor-pointer bg-red-500 text-secondary rounded-sm text-sm py-1 px-2"
-                    }
-                  />
-                </td>
+    <div className="min-h-screen  p-8">
+      <div className="max-w-6xl mx-auto bg-blue-100 rounded-2xl shadow-2xl p-8">
+        <h2 className="text-3xl font-bold text-center text-blue-900 mb-8 tracking-wide">
+          User Management
+        </h2>
+        <ModalConfirmation
+          isOpen={isModalOpen}
+          onClose={closeModal}
+          onConfirm={handleConfirmDelete}
+          name={selectedUserId ? selectedUserId : ""}
+        />
+        <UserRoleModal
+          isOpen={isRoleModalOpen}
+          onClose={handleCloseModal}
+          userId={selectedUserId}
+          onRoleChange={handleRoleChange}
+        />
+        <div className="overflow-x-auto rounded-lg shadow">
+          <table className="min-w-full divide-y divide-blue-300 text-sm text-left text-secondary bg-primary">
+            <thead className="bg-primary text-white">
+              <tr>
+                <th scope="col" className="px-6 py-4 font-semibold">ID</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Name</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Email</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Role</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Created At</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Actions</th>
               </tr>
-            ))}
-        </tbody>
-      </table>
-      <div className="flex justify-center mt-4 space-x-2">
-        <button
-          className={`px-4 py-2 border rounded ${
-            currentPage === 1
-              ? "bg-gray-300 cursor-not-allowed"
-              : "bg-blue-500 text-white"
-          }`}
-          onClick={() => setCurrentPage(currentPage - 1)}
-          disabled={currentPage === 1}
-        >
-          Previous
-        </button>
-
-        <span className="px-4 py-2 border bg-gray-100">
-          {currentPage} / {lastPage}
-        </span>
-
-        <button
-          className={`px-4 py-2 border rounded ${
-            currentPage === lastPage
-              ? "bg-gray-300 cursor-not-allowed"
-              : "bg-blue-500 text-white"
-          }`}
-          onClick={() => setCurrentPage(currentPage + 1)}
-          disabled={currentPage === lastPage}
-        >
-          Next
-        </button>
+            </thead>
+            <tbody>
+              {users &&
+                users.length > 0 &&
+                users.map((user, idx) => (
+                  <tr
+                    key={user.id}
+                    className={`${
+                      idx % 2 === 0 ? "bg-white" : "bg-primary"
+                    } border-b border-s-secondary hover:bg-primary transition`}
+                  >
+                    <td className="px-6 py-4">{user.id}</td>
+                    <td className="px-6 py-4 font-medium">
+                      {user.first_name} {user.last_name}
+                    </td>
+                    <td className="px-6 py-4">{user.email}</td>
+                    <td className="px-6 py-4 capitalize">
+                      <span
+                        className={`inline-block px-2 py-1 rounded text-xs font-semibold ${
+                          user.role === "admin"
+                            ? "bg-green-100 text-green-700"
+                            : "bg-yellow-100 text-yellow-700"
+                        }`}
+                      >
+                        {user.role}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      {moment(user.created_at).format("YYYY-MM-DD HH:mm:ss")}
+                    </td>
+                    <td className="px-6 py-4 flex items-center space-x-2">
+                      <Button
+                        onClick={() => handleOpenModal(user.id)}
+                        text={<Edit />}
+                        className="cursor-pointer bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full text-lg p-2 shadow hover:scale-110 transition"
+                        aria-label="Edit User"
+                      />
+                      <Button
+                        onClick={() => openModal(user.id)}
+                        text={<Trash />}
+                        className="cursor-pointer bg-gradient-to-r from-red-400 to-red-600 text-white rounded-full text-lg p-2 shadow hover:scale-110 transition"
+                        aria-label="Delete User"
+                      />
+                    </td>
+                  </tr>
+                ))}
+              {(!users || users.length === 0) && (
+                <tr>
+                  <td colSpan={6} className="text-center py-8 text-gray-400">
+                    No users found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex justify-center mt-8 space-x-4">
+          <button
+            className={`px-5 py-2 rounded-lg font-semibold shadow ${
+              currentPage === 1
+                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                : "bg-blue-700 text-white hover:bg-blue-800 transition"
+            }`}
+            onClick={() => setCurrentPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span className="px-6 py-2 rounded-lg bg-blue-200 text-blue-900 font-semibold shadow">
+            {currentPage} / {lastPage}
+          </span>
+          <button
+            className={`px-5 py-2 rounded-lg font-semibold shadow ${
+              currentPage === lastPage
+                ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                : "bg-blue-700 text-white hover:bg-blue-800 transition"
+            }`}
+            onClick={() => setCurrentPage(currentPage + 1)}
+            disabled={currentPage === lastPage}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );

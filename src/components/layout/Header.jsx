@@ -41,8 +41,8 @@ export default function Header() {
   return (
     // inside Header() return
 
-    <nav className="bg-secondary w-full py-2">
-      <div className="max-w-screen flex flex-wrap items-center justify-between px-4 md:px-10">
+    <nav className="bg-gradient-to-r from-primary via-secondary to-primary shadow-lg w-full py-3 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-4 md:px-10">
         {/* Left: Logo and Toggle */}
         <div className="flex items-center justify-between w-full md:w-auto">
           <NavLink
@@ -51,30 +51,32 @@ export default function Header() {
           >
             <img
               src="/src/assets/images/logo.webp"
-              className="h-15"
+              className="h-14 w-14 rounded-full shadow-md border-2 border-primary object-cover"
               alt="Logo"
               loading="lazy"
             />
             <div className="flex flex-col justify-between items-start">
-              <span className="font-bold text-xl text-light">BAZAAR</span>
-              <span className="text-sm text-light font-bold">
+              <span className="font-extrabold text-2xl text-light tracking-wider drop-shadow">
+                BAZAAR
+              </span>
+              <span className="text-xs text-light font-semibold tracking-widest">
                 ARTISANAT MAROCAN
               </span>
             </div>
           </NavLink>
 
-          {/* Toggle Button (Mobile) */}
+ {/* Toggle Button (Mobile) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             type="button"
-            className="inline-flex items-center p-2 ms-auto text-2xl text-primary rounded-lg md:hidden"
+            className="inline-flex items-center p-2 ms-auto text-2xl text-secondary rounded-lg md:hidden hover:bg-primary transition"
           >
             <i className="fa-solid fa-bars"></i>
           </button>
         </div>
 
         {/* Right Section */}
-        <div className="flex flex-col md:flex-row md:items-center md:space-x-6 w-full md:w-auto">
+   <div className="flex flex-col md:flex-row md:items-center md:space-x-8 w-full md:w-auto">
           <div
             className={`${
               isOpen ? "flex" : "hidden"
@@ -86,8 +88,8 @@ export default function Header() {
                   to={"/"}
                   className={({ isActive }) =>
                     isActive
-                      ? "block py-2 px-3 text-light bg-primary rounded-sm"
-                      : "block py-2 px-3 text-primary hover:text-light hover:bg-primary rounded-sm"
+                      ? "block py-2 px-4 text-light bg-primary rounded-full shadow transition"
+                      : "block py-2 px-4 text-primary hover:text-light hover:bg-primary rounded-full transition"
                   }
                 >
                   Home
@@ -98,8 +100,8 @@ export default function Header() {
                   to={"/store"}
                   className={({ isActive }) =>
                     isActive
-                      ? "block py-2 px-3 text-light bg-primary rounded-sm"
-                      : "block py-2 px-3 text-primary hover:text-light hover:bg-primary rounded-sm"
+                      ? "block py-2 px-4 text-light bg-primary rounded-full shadow transition"
+                      : "block py-2 px-4 text-primary hover:text-light hover:bg-primary rounded-full transition"
                   }
                 >
                   Store
@@ -110,8 +112,8 @@ export default function Header() {
                   to={"/aboutus"}
                   className={({ isActive }) =>
                     isActive
-                      ? "block py-2 px-3 text-light bg-primary rounded-sm"
-                      : "block py-2 px-3 text-primary hover:text-light hover:bg-primary rounded-sm"
+                      ? "block py-2 px-4 text-light bg-primary rounded-full shadow transition"
+                      : "block py-2 px-4 text-primary hover:text-light hover:bg-primary rounded-full transition"
                   }
                 >
                   About us
@@ -122,20 +124,19 @@ export default function Header() {
                   to={"/contactus"}
                   className={({ isActive }) =>
                     isActive
-                      ? "block py-2 px-3 text-light bg-primary rounded-sm"
-                      : "block py-2 px-3 text-primary hover:text-light hover:bg-primary rounded-sm"
+                      ? "block py-2 px-4 text-light bg-primary rounded-full shadow transition"
+                      : "block py-2 px-4 text-primary hover:text-light hover:bg-primary rounded-full transition"
                   }
                 >
                   Contact us
                 </NavLink>
               </li>
-
               {/* Show Get Started only if no user */}
               {!user && (
                 <li>
                   <NavLink
                     to={"/login"}
-                    className="text-light bg-primary  text-sm flex items-center  px-4 py-2 rounded-md"
+                    className="text-light bg-gradient-to-r from-primary to-secondary text-sm flex items-center px-6 py-2 rounded-full shadow font-semibold hover:scale-105 transition"
                   >
                     Get started
                   </NavLink>
@@ -143,22 +144,22 @@ export default function Header() {
               )}
             </ul>
             {user && (
-              <div className="flex items-center mt-2 md:mt-0 space-x-4 ">
+              <div className="flex items-center mt-3 md:mt-0 space-x-4">
                 <div className="group relative cursor-pointer">
-                  <div className="flex items-center bg-primary px-4 py-2 rounded-md">
-                    <span className="text-light text-sm me-1">
+                  <div className="flex items-center bg-primary px-5 py-2 rounded-full shadow hover:bg-secondary transition">
+                    <span className="text-light text-sm me-2 font-semibold capitalize">
                       {user.first_name}
                     </span>
                     <AngleDown />
                   </div>
-                  <ul className="invisible absolute z-50 w-45 flex-col bg-light text-dark py-2 px-4 shadow-2xl rounded-md group-hover:visible">
+                  <ul className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute  z-50 w-52 flex-col bg-light text-dark py-3 px-2 shadow-2xl rounded-xl mt-2 transition-all duration-200">
                     {user.role === "admin" && (
                       <li>
                         <Link
                           to={"/dashboard"}
-                          className="block px-4 py-2 hover:bg-primary hover:text-light"
+                          className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
                         >
-                          <Chart className="me-1" />
+                          <Chart className="me-2" />
                           Dashboard
                         </Link>
                       </li>
@@ -166,35 +167,36 @@ export default function Header() {
                     <li>
                       <Link
                         to="/profile"
-                        className="block px-4 py-2 hover:bg-primary hover:text-light"
+                        className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
                       >
-                        <Profile className="me-1" />
+                        <Profile className="me-2" />
                         Profile
                       </Link>
                     </li>
                     <li>
                       <Link
                         to="/wishlist"
-                        className="block px-4 py-2 hover:bg-primary hover:text-light"
+                        className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
                       >
-                        <Heart className="me-1" />
+                        <Heart className="me-2" />
                         Favorites
                       </Link>
                     </li>
                     <li>
-                      {" "}
                       <Button
                         type={"button"}
                         onClick={Logout}
                         text={"Log out"}
-                        className="px-4 w-full cursor-pointer block py-2 rounded-sm bg-primary text-light text-sm"
+                        className="px-4 w-full cursor-pointer block py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-light text-sm mt-2 hover:scale-105 transition"
                       />
                     </li>
                   </ul>
                 </div>
                 <Link to={"/cartlist"}>
                   <CartShoping
-                    className={"text-2xl text-primary me-2 cursor-pointer"}
+                    className={
+                      "text-3xl text-primary me-2 cursor-pointer hover:text-secondary transition"
+                    }
                     number={cartlength}
                   />
                 </Link>

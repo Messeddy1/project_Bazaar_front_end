@@ -52,7 +52,7 @@ export default function OrderInfo() {
   };
 
   return (
-    <div className="flex flex-wrap mt-6 mx-6 py-5 items-center ">
+    <div className="flex flex-wrap  mx-6 py-5 items-center ">
       <div className="w-full md:w-1/4 flex flex-col items-center text-secondary bg-third mb-5 shadow-2xl p-5 rounded-full">
         <Truck />
         <h3 className="mt-3 ">Welcome</h3>

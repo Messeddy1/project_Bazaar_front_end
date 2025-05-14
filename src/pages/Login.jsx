@@ -54,9 +54,11 @@ export default function Login() {
           className="w-full rounded-lg border p-4 pe-12 text-sm shadow-sm"
           placeholder="Enter email"
         />
-        {isError && error.email && (
+        {
+          isError && error.email && (
           <p className="text-sm text-red-500">{error.email}</p>
-        )}
+        )
+      }
       </div>
 
       <div>

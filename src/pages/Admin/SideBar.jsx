@@ -13,23 +13,21 @@ export default function SideBar() {
   };
 
   return (
-    <div className="absolute z-50">
+    <div className="fixed z-50">
       <aside
-        className={`left-0 w-50 h-screen transition-all duration-300 ease-in-out relative ${
+        className={`left-0 w-64 h-screen shadow-2xl transition-all duration-500 ease-in-out relative ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } bg-secondary`}
+        } bg-gradient-to-b from-primary to-secondary border-r-4 border-primary/80 rounded-tr-3xl rounded-br-3xl backdrop-blur-lg`}
         aria-label="Sidebar"
-        onMouseEnter={handleMouseEnter} 
-        onMouseLeave={handleMouseLeave} 
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <button
           type="button"
-          className={`absolute top-0 transition-all duration-300 ease-in-out z-50 items-center p-2 text-sm text-primary rounded-lg bg-secondary hover:text-primary border-2 border-primary ${
-            isSidebarOpen ? "right-0" : "-right-10"
-          }`}
+          className="absolute top-6 -right-8 transition-all duration-300 ease-in-out z-50 flex items-center justify-center p-3 text-primary bg-white hover:bg-primary hover:text-white border-2 border-primary rounded-full shadow-lg"
         >
           <svg
-            className="w-6 h-6"
+            className="w-7 h-7"
             aria-hidden="true"
             fill="currentColor"
             viewBox="0 0 20 20"
@@ -41,65 +39,75 @@ export default function SideBar() {
             ></path>
           </svg>
         </button>
-        <div className="h-full px-3 py-4 overflow-y-auto">
-          <ul className="space-y-2 font-medium">
+        <div className="h-full px-6 py-10 overflow-y-auto flex flex-col gap-8">
+          <div className="flex items-center gap-3 mb-6">
+            <img
+              src="/src/assets/images/logo.webp"
+              alt="Logo"
+              className="w-12 h-12 rounded-full shadow-md border-2 border-white"
+            />
+            <span className="text-2xl font-extrabold text-white tracking-wide drop-shadow-lg">
+              Bazaar Admin
+            </span>
+          </div>
+          <ul className="space-y-4 font-semibold">
             <li>
               <NavLink
-                to={"/dashboard"}
+                to="/dashboard"
                 end
                 className={({ isActive }) =>
                   isActive
-                    ? "block py-2 px-3 hover:bg-primary hover:text-secondary text-secondary bg-primary rounded-sm md:bg-primary md:text-secondary md:py-1 md:px-2"
-                    : "block py-2 px-3 hover:bg-primary hover:text-secondary text-primary bg-transparent rounded-sm md:bg-transparent md:py-1 md:px-2"
+                    ? "flex items-center gap-3 py-3 px-5 bg-white/90 text-primary rounded-xl shadow-lg hover:bg-primary/90 hover:text-white transition-all text-lg border-l-4 border-primary"
+                    : "flex items-center gap-3 py-3 px-5 bg-primary/10 text-white rounded-xl hover:bg-white/80 hover:text-primary border-l-4 border-transparent transition-all text-lg"
                 }
               >
-                <span className="ms-3">Dashboard</span>
+                <span className="ms-1">Dashboard</span>
               </NavLink>
             </li>
             <li>
               <NavLink
-                to={"/dashboard/users"}
+                to="/dashboard/users"
                 className={({ isActive }) =>
                   isActive
-                    ? "block py-2 px-3 hover:bg-primary hover:text-secondary text-secondary bg-primary rounded-sm md:bg-primary md:text-secondary md:py-1 md:px-2"
-                    : "block py-2 px-3 hover:bg-primary hover:text-secondary text-primary bg-transparent rounded-sm md:bg-transparent md:py-1 md:px-2"
+                    ? "flex items-center gap-3 py-3 px-5 bg-white/90 text-primary rounded-xl shadow-lg hover:bg-primary/90 hover:text-white transition-all text-lg border-l-4 border-primary"
+                    : "flex items-center gap-3 py-3 px-5 bg-primary/10 text-white rounded-xl hover:bg-white/80 hover:text-primary border-l-4 border-transparent transition-all text-lg"
                 }
               >
-                <span className="ms-3">Users</span>
+                <span className="ms-1">Users</span>
               </NavLink>
             </li>
             <li>
               <NavLink
-                to={"/dashboard/category"}
+                to="/dashboard/category"
                 className={({ isActive }) =>
                   isActive
-                    ? "block py-2 px-3 hover:bg-primary hover:text-secondary text-secondary bg-primary rounded-sm md:bg-primary md:text-secondary md:py-1 md:px-2"
-                    : "block py-2 px-3 hover:bg-primary hover:text-secondary text-primary bg-transparent rounded-sm md:bg-transparent md:py-1 md:px-2"
+                    ? "flex items-center gap-3 py-3 px-5 bg-white/90 text-primary rounded-xl shadow-lg hover:bg-primary/90 hover:text-white transition-all text-lg border-l-4 border-primary"
+                    : "flex items-center gap-3 py-3 px-5 bg-primary/10 text-white rounded-xl hover:bg-white/80 hover:text-primary border-l-4 border-transparent transition-all text-lg"
                 }
               >
-                <span className="ms-3">Category</span>
+                <span className="ms-1">Category</span>
               </NavLink>
             </li>
             <li>
               <NavLink
-                to={"/dashboard/product"}
+                to="/dashboard/product"
                 className={({ isActive }) =>
                   isActive
-                    ? "block py-2 px-3 hover:bg-primary hover:text-secondary text-secondary bg-primary rounded-sm md:bg-primary md:text-secondary md:py-1 md:px-2"
-                    : "block py-2 px-3 hover:bg-primary hover:text-secondary text-primary bg-transparent rounded-sm md:bg-transparent md:py-1 md:px-2"
+                    ? "flex items-center gap-3 py-3 px-5 bg-white/90 text-primary rounded-xl shadow-lg hover:bg-primary/90 hover:text-white transition-all text-lg border-l-4 border-primary"
+                    : "flex items-center gap-3 py-3 px-5 bg-primary/10 text-white rounded-xl hover:bg-white/80 hover:text-primary border-l-4 border-transparent transition-all text-lg"
                 }
               >
-                <span className="ms-3">Product</span>
+                <span className="ms-1">Product</span>
               </NavLink>
               <NavLink
-                to={"/dashboard/orders"}
+                to="/dashboard/orders"
                 className={({ isActive }) =>
                   isActive
-                    ? "block py-2 px-3 hover:bg-primary hover:text-secondary text-secondary bg-primary rounded-sm md:bg-primary md:text-secondary md:py-1 md:px-2"
-                    : "block py-2 px-3 hover:bg-primary hover:text-secondary text-primary bg-transparent rounded-sm md:bg-transparent md:py-1 md:px-2"
+                    ? "flex items-center gap-3 py-3 px-5 bg-white/90 text-primary rounded-xl shadow-lg hover:bg-primary/90 hover:text-white transition-all text-lg border-l-4 border-primary mt-2"
+                    : "flex items-center gap-3 py-3 px-5 bg-primary/10 text-white rounded-xl hover:bg-white/80 hover:text-primary border-l-4 border-transparent transition-all text-lg mt-2"
                 }
               >
-                <span className="ms-3">Orders</span>
+                <span className="ms-1">Orders</span>
               </NavLink>
             </li>
           </ul>

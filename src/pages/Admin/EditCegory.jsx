@@ -55,12 +55,12 @@ export default function EditCegory() {
   };
 
   return (
-    <div className="mt-5 p-5">
+    <div className="p-12 max-w-2xl mx-auto">
       <form
         id="categoryForm"
         encType="multipart/form-data"
         onSubmit={handleSubmit}
-        className="mt-6 mb-0 space-y-4 p-4 shadow-lg sm:p-6 lg:p-8 bg-secondary"
+        className="mt-6 mb-0 space-y-4 p-4  sm:p-6 lg:p-8 bg-white rounded-lg shadow-2xl"
       >
         <p className="text-center text-lg font-medium text-primary">
           {" Edit Category"}
@@ -69,7 +69,7 @@ export default function EditCegory() {
           <input
             onChange={handleChange}
             type="text"
-            className="w-full rounded-lg border-secondary p-4 pe-12 text-sm shadow-xs"
+            className="w-full rounded-lg border-secondary border p-4 pe-12 text-sm "
             placeholder="Name"
             name="name"
             value={editCategory.name}
@@ -82,7 +82,7 @@ export default function EditCegory() {
         <div>
           <input
             type="file"
-            className="w-full rounded-lg border-secondary p-4 pe-12 text-sm shadow-xs"
+            className="w-full rounded-lg border-secondary border p-4 pe-12 text-sm "
             name="photo"
             accept="image/*"
             onChange={handleFileChange}
@@ -92,7 +92,7 @@ export default function EditCegory() {
               onLoad={lazy}
               src={previewImage}
               alt={`Preview ${previewImage}`}
-              className="w-42 object-cover rounded-lg border border-primary"
+              className="w-42 object-cover rounded-lg mt-5 border border-primary"
             />
           )}
           {isError && (
@@ -103,7 +103,7 @@ export default function EditCegory() {
         <div>
           <textarea
             onChange={handleChange}
-            className="w-full rounded-lg border-secondary p-4 pe-12 text-sm shadow-xs"
+            className="w-full rounded-lg  border-secondary border p-4 pe-12 text-sm "
             placeholder="Description"
             name="description"
             value={editCategory.description}

@@ -12,12 +12,13 @@ import {
 } from "recharts";
 import { useSelector } from "react-redux";
 import { selectUser } from "../../store/AuthSlice";
+import { toast } from "react-toastify";
 
 export default function Dashboard() {
   const { token } = useSelector(selectUser);
   const [stats, setStats] = useState({
-    thisMonth: { users: 0, products: 0, orders: 0, sales: 0 ,visitors: 0 },
-    lastMonth: { users: 0, products: 0, orders: 0, sales: 0,visitors: 0 },
+    thisMonth: { users: 0, products: 0, orders: 0, sales: 0, visitors: 0 },
+    lastMonth: { users: 0, products: 0, orders: 0, sales: 0, visitors: 0 },
   });
 
   useEffect(() => {
@@ -33,9 +34,8 @@ export default function Dashboard() {
       .then((response) => {
         setStats(response.data);
       })
-      .catch((error) => console.error("Error fetching stats", error));
-  }, []);
-
+      .catch((error) => toast.error("Error fetching stats", error));
+  }, [token]);
 
   useEffect(() => {
     document.title = "Dashboard - BAZAAR";
@@ -49,10 +49,12 @@ export default function Dashboard() {
 
   const data = [
     {
-      name:"VISITORS",
+      name: "VISITORS",
       value: stats.thisMonth.visitors,
-      change: calculateChange(stats.thisMonth.visitors, stats.lastMonth.visitors),
-
+      change: calculateChange(
+        stats.thisMonth.visitors,
+        stats.lastMonth.visitors
+      ),
     },
     {
       name: "USERS",
@@ -62,42 +64,73 @@ export default function Dashboard() {
     {
       name: "PRODUCTS",
       value: stats.thisMonth.products,
-      change: calculateChange(stats.thisMonth.products, stats.lastMonth.products),
+      change: calculateChange(
+        stats.thisMonth.products,
+        stats.lastMonth.products
+      ),
     },
     {
       name: "ORDERS",
       value: stats.thisMonth.orders,
       change: calculateChange(stats.thisMonth.orders, stats.lastMonth.orders),
     },
-    {
-      name: "SALES",
-      value: stats.thisMonth.sales,
-      change: calculateChange(stats.thisMonth.sales, stats.lastMonth.sales),
-    },
   ];
+  const sales = {
+    name: "SALES",
+    value: stats.thisMonth.sales,
+    change: calculateChange(stats.thisMonth.sales, stats.lastMonth.sales),
+  };
 
   return (
-    <div className="bg-secondary ">
-      <div className=" flex flex-col min-h-screen space-y-5 p-10 bg-secondary">
-        <div className="flex gap-2 flex-col md:flex-row">
+    <div className=" min-h-screen py-6 px-2 md:px-10">
+      <div className="flex flex-col space-y-6">
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {data.map((item, index) => (
-            <div key={index} className="p-5 rounded-lg shadow-2xl bg-light w-full h-full">
-              <p className="text-center font-bold text-lg">{item.name}</p>
-              <p className="text-center text-xl">{item.value}</p>
-              <p className={`text-center text-sm ${item.change.includes("-") ? "text-red-500" : "text-green-500"}`}>
+            <div
+              key={index}
+              className="flex flex-col items-center justify-center p-4 rounded-xl shadow-lg bg-light transition-transform hover:scale-105"
+            >
+              <p className="font-semibold text-base md:text-lg text-gray-700">{item.name}</p>
+              <p className="text-2xl md:text-3xl font-bold text-primary">{item.value}</p>
+              <p
+                className={`text-sm md:text-base font-medium ${
+                  item.change.includes("-") ? "text-red-500" : "text-green-600"
+                }`}
+              >
                 {item.change}
               </p>
             </div>
           ))}
+          <div className="flex flex-col items-center justify-center p-4 rounded-xl shadow-lg bg-light transition-transform hover:scale-105">
+            <p className="font-semibold text-base md:text-lg text-gray-700">SALES</p>
+            <p className="text-2xl md:text-3xl font-bold text-primary">{sales.value} DH</p>
+            <p
+              className={`text-sm md:text-base font-medium ${
+                sales.change.includes("-") ? "text-red-500" : "text-green-600"
+              }`}
+            >
+              {sales.change}
+            </p>
+          </div>
         </div>
-        <div className="">
-          <ResponsiveContainer style={{ background: "#fff",borderRadius:"8PX" }} width="100%" height={300}>
-            <BarChart width={500} height={300} data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip formatter={(value, name, props) => [`${value} (${props.payload.change})`, name]} />
+        {/* Chart */}
+        <div className="w-full bg-light rounded-xl shadow-lg p-4">
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart
+              data={data}
+              margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+            >
               <CartesianGrid strokeDasharray="3 3" />
-              <Bar dataKey="value" fill="#3498db" />
+              <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+              <YAxis tick={{ fontSize: 12 }} />
+              <Tooltip
+                formatter={(value, name, props) => [
+                  `${value} (${props.payload.change})`,
+                  name,
+                ]}
+              />
+              <Bar dataKey="value" fill="#3498db" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
