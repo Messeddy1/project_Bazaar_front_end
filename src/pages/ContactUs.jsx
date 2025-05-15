@@ -39,7 +39,7 @@ const ContactUs = () => {
   return (
     <Fragment>
       <Banner />
-      <div className="min-h-screen bg-gradient-to-br from-primary/10 via-secondary/10 to-pink-100 flex flex-col md:flex-row gap-10 p-8 md:p-20 items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-primary/10 via-secondary/10 to-secondary flex flex-col md:flex-row gap-10 p-8 md:p-20 items-center justify-center">
         {/* Contact Form */}
         <div className="flex-1 order-2 md:order-1 bg-white/90 shadow-2xl rounded-3xl p-10 flex flex-col justify-center border-4 border-primary/30 backdrop-blur-lg animate-fade-in">
           <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary text-center mb-8 drop-shadow-lg tracking-wide">
