@@ -106,15 +106,15 @@ export default function CartList() {
                           </Link>
                         </div>
                         <div className=" flex flex-col md:flex-row flex-1 justify-between w-full">
-                          <div className="cart_item_name  mb-2 md:mb-0 md:ml-6">
-                            <div className=" text-gray-500">Name</div>
-                            <div className=" text-lg">{item.product.name}</div>
+                          <div className="cart_item_name mb-2 md:mb-0 md:ml-6">
+                            <div className="text-gray-500">Name</div>
+                            <div className="text-lg">{item.product.name}</div>
                             <div className="text-xs text-gray-400">{item.product.category.name}</div>
                           </div>
                           {item.color && (
-                            <div className="  mb-2 md:mb-0 md:ml-6">
-                              <div className=" text-gray-500">Color</div>
-                              <div className=" flex items-center">
+                            <div className="mb-2 md:mb-0 md:ml-6">
+                              <div className="text-gray-500">Color</div>
+                              <div className="flex items-center">
                                 <span
                                   style={{ backgroundColor: item.color.hex_code }}
                                   className="inline-block w-5 h-5 rounded-full border mr-2"
@@ -124,31 +124,25 @@ export default function CartList() {
                             </div>
                           )}
                           {item.size && (
-                            <div className="  mb-2 md:mb-0 md:ml-6">
-                              <div className=" text-gray-500">Size</div>
+                            <div className="mb-2 md:mb-0 md:ml-6">
+                              <div className="text-gray-500">Size</div>
                               <div className="">{item.size.name}</div>
                             </div>
                           )}
-                          <div className="  mb-2 md:mb-0 md:ml-6">
-                            <div className=" text-gray-500">Quantity</div>
+                          <div className="mb-2 md:mb-0 md:ml-6">
+                            <div className="text-gray-500">Quantity</div>
                             <input
                               onChange={(e) => handaleQuantity(e, item.id)}
-                              className=" w-16 border rounded p-1 text-center"
+                              className="w-16 border rounded p-1 text-center"
                               type="number"
                               name="quantity"
-                              defaultValue={item.quantity}
-                              id="quantity"
-                              min={1}
-                              max={item.product.quantity}
+                              min="1"
+                              value={item.quantity}
                             />
                           </div>
-                          <div className="  mb-2 md:mb-0 md:ml-6 text-right">
-                            <div className=" text-gray-500">Price</div>
-                            <div className="">{item.product.price_after_discount} MAD</div>
-                          </div>
-                          <div className="  md:ml-6 text-right">
-                            <div className=" text-gray-500">Total</div>
-                            <div className="">
+                          <div className="mb-2 md:mb-0 md:ml-6">
+                            <div className="text-gray-500">Price</div>
+                            <div className="text-lg font-semibold">
                               {(item.product.price_after_discount * item.quantity).toFixed(2)} MAD
                             </div>
                           </div>
