@@ -61,7 +61,6 @@ export default function Home() {
             ))}
         </div>
         <div>
-       
           <Review reviews={reviews} />
         </div>
         <div className=" pb-5">

@@ -1,23 +1,32 @@
 import PropTypes from "prop-types";
+
 SortDropdown.propTypes = {
   onSortChange: PropTypes.func.isRequired,
+  initialCategory: PropTypes.string,
 };
-import { Fragment, useEffect, useState } from "react";
+
+import { useEffect, useState } from "react";
 import { useGetCategoryQuery } from "../../store/Api/Admin/CategoryApi";
 
-function SortDropdown({ onSortChange }) {
+function SortDropdown({ onSortChange, initialCategory = "" }) {
   const [categories, setCategories] = useState([]);
   const [sortFields, setSortFields] = useState([]);
-  const [sortCategory, setSortCategory] = useState("");
+  const [sortCategory, setSortCategory] = useState(initialCategory);
   const [sortOrder, setSortOrder] = useState("asc");
 
   const { data } = useGetCategoryQuery();
 
+  // Effect to set categories from API
   useEffect(() => {
     if (data) {
       setCategories(data.data);
     }
   }, [data]);
+
+  // Effect to sync with initialCategory changes
+  useEffect(() => {
+    setSortCategory(initialCategory);
+  }, [initialCategory]);
 
   const handleSortChange = (field) => {
     let updatedFields;
@@ -43,76 +52,93 @@ function SortDropdown({ onSortChange }) {
   };
 
   return (
-    <div className="">
-      <form className="max-w-50 ms-auto">
-        <div className="group relative cursor-pointer py-2">
-          <div className="flex items-center justify-between space-x-5 rounded-lg bg-light mt-0 px-4">
-            <span className="menu-hover py-2 px-2 font-medium text-dark">
-            Sort by:
+    <div className="relative z-20">
+      <form className="max-w-xs w-full mx-auto">
+        <div className="group relative">
+          <div className="flex items-center justify-between space-x-2 rounded-lg bg-white shadow-md hover:shadow-lg transition-shadow duration-300 px-4 py-3 cursor-pointer border border-gray-100">
+            <span className="font-medium text-gray-700 flex items-center gap-2">
+              <i className="fa-solid fa-filter text-primary/80"></i>
+              <span>Filters</span>
             </span>
+            <i className="fa-solid fa-chevron-down text-primary/80 group-hover:rotate-180 transition-transform duration-300"></i>
           </div>
 
-          <div className="invisible absolute z-50 flex w-full flex-col bg-light py-2 px-4 text-dark shadow-2xl rounded-md group-hover:visible">
-            {["price", "created_at", "name"].map((field) => (
-              <div key={field} className="flex items-center space-x-3 my-1">
-                <label className="group w-full flex items-center cursor-pointer">
-                  <input
-                    className="peer hidden"
-                    type="checkbox"
-                    checked={sortFields.includes(field)}
-                    onChange={() => handleSortChange(field)}
-                  />
-                  <span className="relative w-5 h-5 flex justify-center items-center bg-light border-2 border-primary rounded-md peer-checked:bg-primary">
-                    <span className="absolute inset-0 peer-checked:opacity-100 rounded-md"></span>
-                    <i className="hidden fa-solid fa-check text-white text-lg peer-checked:block scale-50 peer-checked:scale-100"></i>
-                  </span>
-                  <span className="ml-3 text-dark text-xs capitalize">
-                    {field === "created_at" ? "date" : field }
-                  </span>
-                </label>
-              </div>
-            ))}
-
-            <div className="mt-2 flex justify-between items-center mb-2">
-              <span className="text-dark">order:</span>
-              <button
-                type="button"
-                onClick={toggleSortOrder}
-                className="flex items-center space-x-2 bg-primary text-white px-3 py-1 rounded-md"
-              >
-                <i
-                  className={`fa-solid ${
-                    sortOrder === "asc" ? "fa-arrow-up" : "fa-arrow-down"
-                  }`}
-                ></i>
-                <span className="capitalize">
-                  {sortOrder === "asc" ? "up" : "down"}
-                </span>
-              </button>
-            </div>
-
-            {categories && (
-              <Fragment>
-                {categories.map((cat) => (
-                  <div key={cat.id} className="flex items-center space-x-3">
-                    <label className="group w-full flex items-center cursor-pointer">
+          <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl py-4 transition-all duration-300 border border-gray-100">
+            {/* Sort Fields Section */}
+            <div className="px-4 mb-4">
+              <h3 className="text-sm font-semibold text-gray-700 mb-3">
+                Sort by
+              </h3>
+              <div className="space-y-2">
+                {["price", "created_at", "name"].map((field) => (
+                  <div key={field} className="flex items-center space-x-3">
+                    <label className="relative flex items-center cursor-pointer group/check w-full rounded-md hover:bg-gray-50 py-1 px-2 transition-colors">
                       <input
-                        className="hidden peer"
+                        className="peer hidden"
                         type="checkbox"
-                        checked={sortCategory === cat.id}
-                        onChange={() => handleSortCategory(cat.id)}
+                        checked={sortFields.includes(field)}
+                        onChange={() => handleSortChange(field)}
                       />
-                      <span className="relative w-5 h-5 flex justify-center items-center bg-light border-2 border-primary rounded-md peer-checked:bg-primary">
-                        <span className="absolute inset-0 peer-checked:opacity-100 rounded-md"></span>
-                        <i className="hidden fa-solid fa-check text-white text-lg peer-checked:block scale-50 peer-checked:scale-100"></i>
+                      <span className="w-5 h-5 flex justify-center items-center rounded border-2 border-primary/30 group-hover/check:border-primary transition-colors peer-checked:bg-primary peer-checked:border-primary">
+                        <i className="fa-solid fa-check text-white text-xs opacity-0 peer-checked:opacity-100 transition-opacity"></i>
                       </span>
-                      <span className="ml-3 text-xs text-dark capitalize">
-                        {cat.name}
+                      <span className="ml-3 text-gray-600 text-sm capitalize group-hover/check:text-primary transition-colors">
+                        {field === "created_at" ? "Date" : field}
                       </span>
                     </label>
                   </div>
                 ))}
-              </Fragment>
+              </div>
+            </div>
+
+            {/* Order Direction */}
+            <div className="px-4 py-3 border-t border-b border-gray-100">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-gray-600">Order</span>
+                <button
+                  type="button"
+                  onClick={toggleSortOrder}
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-gray-50 hover:bg-gray-100 transition-colors text-sm font-medium text-gray-700"
+                >
+                  <i
+                    className={`fa-solid ${
+                      sortOrder === "asc" ? "fa-arrow-up" : "fa-arrow-down"
+                    } text-primary/80`}
+                  ></i>
+                  <span className="capitalize">
+                    {sortOrder === "asc" ? "Ascending" : "Descending"}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Categories Section */}
+            {categories && categories.length > 0 && (
+              <div className="px-4 pt-3">
+                <h3 className="text-sm font-semibold text-gray-700 mb-3">
+                  Categories
+                </h3>
+                <div className="space-y-2 max-h-48 overflow-y-auto custom-scrollbar">
+                  {categories.map((cat) => (
+                    <div key={cat.id}>
+                      <label className="relative flex items-center cursor-pointer group/cat w-full rounded-md hover:bg-gray-50 py-1 px-2 transition-colors">
+                        <input
+                          className="peer hidden"
+                          type="checkbox"
+                          checked={sortCategory === cat.id}
+                          onChange={() => handleSortCategory(cat.id)}
+                        />
+                        <span className="w-5 h-5 flex justify-center items-center rounded border-2 border-primary/30 group-hover/cat:border-primary transition-colors peer-checked:bg-primary peer-checked:border-primary">
+                          <i className="fa-solid fa-check text-white text-xs opacity-0 peer-checked:opacity-100 transition-opacity"></i>
+                        </span>
+                        <span className="ml-3 text-gray-600 text-sm group-hover/cat:text-primary transition-colors">
+                          {cat.name}
+                        </span>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>

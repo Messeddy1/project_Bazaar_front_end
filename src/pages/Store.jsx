@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import CardPorduct from "../components/ui/CardProduct";
 import { useGetAllProductsQuery } from "../store/Api/Admin/ProductsApi";
 import SortDropdown from "../components/ui/SortDropDown";
 import SearchInputs from "../components/ui/SearchInputs";
 
 export default function Store() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCategory = parseInt(searchParams.get("category")) || "";
+
+
   const [currentPage, setCurrentPage] = useState(1);
   const [lastPage, setLastPage] = useState(1);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("");
-  const [category_id, setCategory_id] = useState("");
+  const [category_id, setCategory_id] = useState(initialCategory);
   const [orderBy, setOrderBy] = useState("asc");
   const [products, setProducts] = useState([]);
   const { data: allProducts } = useGetAllProductsQuery({
@@ -23,6 +28,21 @@ export default function Store() {
   const handalchangSearch = (search) => {
     setSearch(search);
   };
+
+  // Handle URL parameters when category changes
+  useEffect(() => {
+    if (category_id) {
+      setSearchParams((params) => {
+        params.set("category", category_id);
+        return params;
+      });
+    } else {
+      setSearchParams((params) => {
+        params.delete("category");
+        return params;
+      });
+    }
+  }, [category_id, setSearchParams]);
 
   useEffect(() => {
     document.title = "Store - BAZAAR";
@@ -40,8 +60,12 @@ export default function Store() {
   };
   return (
     <div className=" p-2 md:px-12">
+      {" "}
       <SearchInputs onChangeInput={handalchangSearch} />
-      <SortDropdown onSortChange={handleSortChange} />
+      <SortDropdown
+        onSortChange={handleSortChange}
+        initialCategory={category_id}
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 p-5  lg:gap-8">
         {products &&
           products.length > 0 &&
@@ -49,7 +73,6 @@ export default function Store() {
             <CardPorduct key={product.id} product={product} />
           ))}
       </div>
-
       <div className="flex justify-center mt-4 space-x-2">
         <button
           className={`px-4 py-2 border rounded ${
