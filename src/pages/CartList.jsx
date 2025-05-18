@@ -8,16 +8,15 @@ import {
 import { useEffect, useState } from "react";
 import Image from "../components/ui/Image";
 import { toast } from "react-toastify";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { selectUser } from "../store/AuthSlice";
+
 export default function CartList() {
-    const { user } = useSelector(selectUser);
+  const { user } = useSelector(selectUser);
+  const dispatch = useDispatch();
   const { data: cart, refetch } = useGetcartlistQuery(
     undefined,
-    { skip: !user,
-      refetchOnMountOrArgChange: true,
-      refetchOnReconnect: true,
-     }
+    { skip: !user }
   );
   const [updateCartlist] = useUpdateCartlistMutation();
   const [removeFrocartlist] = useRemoveFrocartlistMutation();
@@ -29,34 +28,57 @@ export default function CartList() {
       0
     )
     .toFixed(2);
+
   useEffect(() => {
     document.title = "Cart - BAZAAR";
     if (cart) {
       setCartList(cart.cartItems);
     }
-  }, [cart]);
+  }, [cart, dispatch]);
 
   const handaleQuantity = async (e, id) => {
+    const newQuantity = Number(e.target.value);
+    // Optimistically update UI
+    setCartList((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, quantity: newQuantity } : item
+      )
+    );
     const cart = {
       id: id,
-      quantity: Number(e.target.value),
+      quantity: newQuantity,
     };
-
     try {
       await updateCartlist(cart).unwrap();
-      // await refetch();
+      // Optionally refetch or do nothing (UI already updated)
     } catch (error) {
+      // Revert change if API fails
+      setCartList((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, quantity: prev.find(i => i.id === id)?.quantity || 1 } : item
+        )
+      );
       toast.error("Failed to update Your Cart");
     }
   };
+
   const handleRemove = async (id) => {
+    // Optimistically remove item from UI
+    const prevCartList = cartList;
+    setCartList((prev) => prev.filter((item) => item.id !== id));
     try {
       await removeFrocartlist(id).unwrap();
-      await refetch();
+      // Refetch cart to ensure state and header are in sync
+      if (typeof refetch === 'function') {
+        await refetch();
+      }
     } catch (error) {
+      // Revert change if API fails
+      setCartList(prevCartList);
       toast.error("Failed to remove item from cart");
     }
   };
+
   return (
     <div className=" py-10 px-2 md:px-0">
       <div className="container-fluid mx-auto">

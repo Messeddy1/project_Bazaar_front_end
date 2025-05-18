@@ -14,8 +14,6 @@ export default function OrderInfo() {
   const { user } = useSelector(selectUser);
   const { data: cartlist } = useGetcartlistQuery(undefined, {
     skip: !user,
-    refetchOnMountOrArgChange: true,
-    refetchOnReconnect: true,
   });
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -59,111 +57,137 @@ export default function OrderInfo() {
   };
 
   return (
-    <div className="flex flex-wrap  mx-6 py-5 items-center ">
-      <div className="w-full md:w-1/4 flex flex-col items-center text-secondary bg-third mb-5 shadow-2xl p-5 rounded-full">
-        <Truck />
-        <h3 className="mt-3 ">Welcome</h3>
-        <p className="text-center">
-          You are 30 seconds away from completing your order!
-        </p>
-        <Link
-          to={"/cartlist"}
-          className="mt-4 px-6 py-2 bg-secondary text-primary rounded-full shadow-2xl shadow-black"
-        >
-          Go back
-        </Link>
-      </div>
-
-      <div className="w-full md:w-3/4 flex justify-center">
-        <div className="bg-white shadow-lg rounded-lg p-6 w-full max-w-3xl">
-          <div className="text-center mb-4">
-            <h4 className="text-gray-700 text-lg font-semibold">
-              Delivery Details
-            </h4>
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Welcome Section */}
+          <div className="lg:col-span-1">
+            <div className="bg-white/60 rounded-2xl shadow-lg overflow-hidden">
+              <div className="p-8 flex flex-col items-center">
+                <div className="bg-primary p-6 rounded-full mb-6">
+                  <Truck className="w-12 h-12 text-primary" />
+                </div>
+                <h3 className="text-2xl font-semibold text-gray-800 mb-3">
+                  Welcome!
+                </h3>
+                <p className="text-gray-600 text-center mb-6">
+                  You&apos;re just moments away from completing your order!
+                </p>
+                <Link
+                  to="/cartlist"
+                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-primary hover:bg-primary/90 transition-all duration-200"
+                >
+                  Back to Cart
+                </Link>
+              </div>
+            </div>
           </div>
-          <form id="deliveryform" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <input
-                  onChange={handleChange}
-                  type="text"
-                  id="city"
-                  className="w-full border rounded px-3 py-2"
-                  placeholder="City"
-                />
-                {isError && (
-                  <p className="text-red-600 text-sm">
-                    {error.data && error.data.errors && error.data.errors.city}
-                  </p>
-                )}
+
+          {/* Form Section */}
+          <div className="lg:col-span-2">
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <div className="mb-8">
+                <h4 className="text-2xl font-semibold text-gray-800 text-center">
+                  Delivery Details
+                </h4>
+                <p className="text-gray-500 text-center mt-2">
+                  Please fill in your delivery information
+                </p>
               </div>
-              <div>
-                <input
-                  onChange={handleChange}
-                  type="text"
-                  id="zip"
-                  className="w-full border rounded px-3 py-2"
-                  placeholder="Zip"
-                />
-                {isError && (
-                  <p className="text-red-600 text-sm">
-                    {error.data && error.data.errors && error.data.errors.zip}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <input
-                  onChange={handleChange}
-                  type="text"
-                  id="address"
-                  className="w-full border rounded px-3 py-2"
-                  placeholder="Address"
-                />
-                {isError && (
-                  <p className="text-red-600 text-sm">
-                    {error.data &&
-                      error.data.errors &&
-                      error.data.errors.address}
-                  </p>
-                )}
-              </div>
-              <div>
-                <input
-                  onChange={handleChange}
-                  type="text"
-                  id="phone_number"
-                  className="w-full border rounded px-3 py-2"
-                  placeholder="phone number"
-                  name="phone_number"
-                />
-                {isError && (
-                  <p className="text-red-600 text-sm">
-                    {error.data &&
-                      error.data.errors &&
-                      error.data.errors.phone_number}
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="text-right">
-              <button
-                type="submit"
-                className="bg-primary cursor-pointer w-full text-white px-6 py-2 rounded-full shadow"
+
+              <form
+                id="deliveryform"
+                onSubmit={handleSubmit}
+                className="space-y-6"
               >
-                {isLoading ? <Spinner /> : "Place order"}
-              </button>
-            </div>
-          </form>
-          <div className="flex flex-col  bg-white text-primary p-12 rounded-lg shadow-2xl ">
-            <div className="flex justify-between items-center">
-              <p>Items:</p>
-              <p>{cart && cart.length}</p>
-            </div>
-            <div className="flex font-extrabold text-black  justify-between items-center">
-              <p>Total:</p>
-              <p>{totalPrice} MAD</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <input
+                      onChange={handleChange}
+                      type="text"
+                      id="city"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      placeholder="City"
+                    />
+                    {isError && (
+                      <p className="mt-2 text-sm text-red-600">
+                        {error.data?.errors?.city}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      onChange={handleChange}
+                      type="text"
+                      id="zip"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      placeholder="ZIP Code"
+                    />
+                    {isError && (
+                      <p className="mt-2 text-sm text-red-600">
+                        {error.data?.errors?.zip}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      onChange={handleChange}
+                      type="text"
+                      id="address"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      placeholder="Address"
+                    />
+                    {isError && (
+                      <p className="mt-2 text-sm text-red-600">
+                        {error.data?.errors?.address}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <input
+                      onChange={handleChange}
+                      type="text"
+                      id="phone_number"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                      placeholder="Phone Number"
+                    />
+                    {isError && (
+                      <p className="mt-2 text-sm text-red-600">
+                        {error.data?.errors?.phone_number}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Order Summary */}
+                <div className="mt-8 p-6 bg-gray-50 rounded-xl">
+                  <h5 className="text-lg font-semibold text-gray-800 mb-4">
+                    Order Summary
+                  </h5>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center text-gray-600">
+                      <span>Items:</span>
+                      <span className="font-medium">{cart?.length}</span>
+                    </div>
+                    <div className="flex justify-between items-center pt-3 border-t border-gray-200">
+                      <span className="text-lg font-semibold text-gray-800">
+                        Total:
+                      </span>
+                      <span className="text-lg font-bold text-primary">
+                        {totalPrice} MAD
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full px-6 py-4 bg-primary text-white text-lg font-semibold rounded-xl hover:bg-primary/90 focus:ring-4 focus:ring-primary/20 transition-all duration-200 flex items-center justify-center"
+                  disabled={isLoading}
+                >
+                  {isLoading ? <Spinner /> : "Place Order"}
+                </button>
+              </form>
             </div>
           </div>
         </div>

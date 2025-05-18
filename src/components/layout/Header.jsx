@@ -19,8 +19,6 @@ export default function Header() {
     undefined,
     {
       skip: !user,
-      refetchOnMountOrArgChange: true,
-      refetchOnReconnect: true,
     }
   );
   const [cartlength, setcartlength] = useState(0);

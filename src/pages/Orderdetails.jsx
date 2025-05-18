@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useGetMyOrdersQuery } from "../store/Api/Admin/OrdersApi";
 import { useEffect, useState } from "react";
 import Spinner from "../components/ui/Spinner";
@@ -24,80 +24,106 @@ export default function OrderDetails() {
     );
 
   return (
-    <div className="min-h-screen p-4 mb-4 lg:mx-50">
-      {/* Order Info */}
-      <div className=" bg-light shadow-2xl rounded-md p-6">
-        <h2 className="text-xl font-bold text-dark">Order Details</h2>
-        <div className="p-6">
-          <p className="text-primary">
-            {" "}
-            <span className="text-dark font-bold"> Order Number:</span>{" "}
-            {myOrder.id}
-          </p>
-          <p className="text-primary">
-            <span className="text-dark font-bold"> User:</span>{" "}
-            {myOrder.user.first_name} {myOrder.user.last_name}
-          </p>
-          <p className="text-primary">
-            <span className="text-dark font-bold"> Date:</span>{" "}
-            {moment(myOrder.created_at).format("YYYY/MM/DD - HH:mm")}
-          </p>
-          <p className="text-primary font-semibold">
-            <span className="text-dark font-bold"> Total:</span>{" "}
-            {myOrder.totale_price} MAD
-          </p>
-        </div>
-
-        {/* Order Items */}
-        <h3 className="text-lg font-bold mb-2">Order Items</h3>
-        <div className=" ">
-          {myOrder.order_items.map((item) => (
-            <div key={item.id} className="p-2">
-              {/* Product Name */}
-              <h4 className="text-lg text-dark font-semibold">
-                {item.product.name}
-              </h4>
-
-              {/* Quantity & Price */}
-              <p className="text-primary">
-                <span className="text-dark font-bold"> Quantity: </span>{" "}
-                <span className="font-bold">{item.quantity}</span>
-              </p>
-              <p className="text-primary">
-                <span className="text-dark font-bold"> Price:</span>{" "}
-                <span className="font-semibold">
-                  {(item.price * item.quantity).toFixed(2)} MAD
-                </span>
-              </p>
-
-              {/* Color Ball */}
-              {item.color && (
-                <div className="flex items-center mt-2">
-                  <span className="text-primary mr-2">
-                    {" "}
-                    <span className="text-dark font-bold"> Color:</span>{" "}
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: item.color.hex_code,
-                      width: "24px",
-                      height: "24px",
-                      borderRadius: "50%",
-                      border: "2px solid #D4A373",
-                    }}
-                  ></span>
+    <div className="min-h-screen  py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        {/* Order Info Card */}
+        <div className="bg-white/60 rounded-2xl shadow-lg overflow-hidden mb-8">
+          <div className="border-b border-gray-100 px-6 py-4">
+            <h2 className="text-2xl font-semibold text-gray-800">Order Details</h2>
+          </div>
+          
+          <div className="p-6 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <div>
+                  <span className="text-sm text-gray-500">Order Number</span>
+                  <p className="text-lg font-medium text-gray-900">#{myOrder.id}</p>
                 </div>
-              )}
-
-              {/* Size */}
-              {item.size && (
-                <p className="text-primary mt-1">
-                  <span className="text-dark font-bold"> Size:</span>{" "}
-                  <span className="font-semibold">{item.size.name}</span>
-                </p>
-              )}
+                <div>
+                  <span className="text-sm text-gray-500">Customer</span>
+                  <p className="text-lg font-medium text-gray-900">
+                    {myOrder.user.first_name} {myOrder.user.last_name}
+                  </p>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <span className="text-sm text-gray-500">Date Placed</span>
+                  <p className="text-lg font-medium text-gray-900">
+                    {moment(myOrder.created_at).format("MMMM D, YYYY")}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {moment(myOrder.created_at).format("h:mm A")}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-sm text-gray-500">Total Amount</span>
+                  <p className="text-xl font-semibold text-primary">
+                    {myOrder.totale_price} MAD
+                  </p>
+                </div>
+              </div>
             </div>
-          ))}
+          </div>
+
+          {/* Order Items Section */}
+          <div className="border-t border-gray-100">
+            <div className="px-6 py-4">
+              <h3 className="text-lg font-semibold text-gray-800">Order Items</h3>
+            </div>
+            
+            <div className="divide-y divide-gray-100">
+              {myOrder.order_items.map((item) => (
+                <div key={item.id} className="px-6 py-4 hover:bg-gray-50 transition-colors">
+                <Link to={`/product/details/${item.product.id}`}>
+                  <div className="flex flex-wrap md:flex-nowrap items-start gap-4">
+                    {/* Product Info */}
+                    <div className="flex-grow">
+                      <h4 className="text-lg font-medium text-gray-900 mb-1">
+                        {item.product.name}
+                      </h4>
+                      <div className="flex flex-wrap gap-4 text-sm">
+                        <div>
+                          <span className="text-gray-500">Quantity:</span>{" "}
+                          <span className="font-medium text-gray-900">{item.quantity}</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-500">Price:</span>{" "}
+                          <span className="font-medium text-gray-900">
+                            {(item.price * item.quantity).toFixed(2)} MAD
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Product Attributes */}
+                      <div className="flex flex-wrap items-center gap-4 mt-2">
+                        {item.color && (
+                          <div className="flex items-center">
+                            <span className="text-sm text-gray-500 mr-2">Color:</span>
+                            <span
+                              className="w-6 h-6 rounded-full border-2 border-gray-200"
+                              style={{ backgroundColor: item.color.hex_code }}
+                              title={item.color.name}
+                            ></span>
+                          </div>
+                        )}
+                        
+                        {item.size && (
+                          <div className="flex items-center">
+                            <span className="text-sm text-gray-500 mr-2">Size:</span>
+                            <span className="font-medium text-gray-900">
+                              {item.size.name}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>

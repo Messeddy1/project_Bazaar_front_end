@@ -33,24 +33,25 @@ export default function Orders() {
     <div className="min-h-screen p-5">
       <div className="overflow-x-auto">
         <SearchInputs onChangeInput={handalchangSearch} />
-        <form className="mb-5 w-50 ">
-          <select
-            className="w-full rounded-lg outline-0 py-4 px-2 cursor-pointer text-sm shadow-xs"
-            style={{
-              background: "#fff",
-              color: "#364153",
-              border: "1px solid #d4a373",
-            }}
-            name="sort"
-            id="sort"
-            onChange={(e) => setSort(e.target.value)}
-          >
-            <option selected>Order By</option>
-            <option value="totale_price">Price</option>
-            <option value="created_at">Date</option>
-            <option value="email">Email</option>
-          </select>
-        </form>
+        <div className="flex justify-center mb-5">
+          <form className="w-1/3">
+            <select
+              className="w-full rounded-lg outline-none py-3 px-4 cursor-pointer text-sm shadow-md transition-all hover:shadow-lg"
+              style={{
+                background: "#fff",
+                color: "#364153",
+                border: "1px solid #d4a373",
+              }}
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="">Order By</option>
+              <option value="totale_price">Price</option>
+              <option value="created_at">Date</option>
+              <option value="email">Email</option>
+            </select>
+          </form>
+        </div>
 
         <table
           className="min-w-full divide-y text-sm text-left shadow-2xl rounded"

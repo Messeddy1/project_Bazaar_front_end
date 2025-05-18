@@ -20,8 +20,6 @@ const CardProduct = ({ product }) => {
   const navigate = useNavigate();
   const { data: wishlist, refetch } = useGetWishListQuery(undefined, {
     skip: !user,
-    refetchOnMountOrArgChange: true,
-    refetchOnReconnect: true,
   });
   const [addToWishList, { isLoading: wishlistLoading }] =
     useAddToWishListMutation();
