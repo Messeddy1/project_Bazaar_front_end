@@ -7,6 +7,7 @@ import {
   useGetProductImagesByIdQuery,
 } from "../store/Api/Admin/ProductImagesApi";
 import Image from "../components/ui/Image";
+import { toast } from "react-toastify";
 
 export default function EditViewImages() {
   const { id } = useParams();
@@ -21,6 +22,8 @@ export default function EditViewImages() {
       setPreviewImage(productImages.images);
     }
   }, [productImages]);
+  console.log(previewImage);
+  
   const handaleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -43,7 +46,8 @@ export default function EditViewImages() {
         refetch()
 
     } catch (error) {
-        console.log(error);
+      toast.error("somthing wrong!");
+      console.log(error);
     }
   };
   return (
