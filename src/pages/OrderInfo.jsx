@@ -6,10 +6,17 @@ import { useAddOrderMutation } from "../store/Api/Admin/OrdersApi";
 import Spinner from "../components/ui/Spinner";
 import { useGetcartlistQuery } from "../store/Api/CartlistApi";
 import { toast } from "react-toastify";
+import { selectUser } from "../store/AuthSlice";
+import { useSelector } from "react-redux";
 
 export default function OrderInfo() {
   const [addOrder, { isLoading, error, isError }] = useAddOrderMutation();
-  const { data: cartlist } = useGetcartlistQuery();
+  const { user } = useSelector(selectUser);
+  const { data: cartlist } = useGetcartlistQuery(undefined, {
+    skip: !user,
+    refetchOnMountOrArgChange: true,
+    refetchOnReconnect: true,
+  });
   const navigate = useNavigate();
   const [form, setForm] = useState({
     phone_number: "",
@@ -41,8 +48,8 @@ export default function OrderInfo() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await addOrder(form).unwrap(); 
-      const orderId = response.order.id;      
+      const response = await addOrder(form).unwrap();
+      const orderId = response.order.id;
       document.getElementById("deliveryform").reset();
       setForm({});
       navigate(`/checkout?orderId=${orderId}`);
@@ -86,9 +93,7 @@ export default function OrderInfo() {
                 />
                 {isError && (
                   <p className="text-red-600 text-sm">
-                    {error.data &&
-                      error.data.errors &&
-                      error.data.errors.city}
+                    {error.data && error.data.errors && error.data.errors.city}
                   </p>
                 )}
               </div>
@@ -102,9 +107,7 @@ export default function OrderInfo() {
                 />
                 {isError && (
                   <p className="text-red-600 text-sm">
-                    {error.data &&
-                      error.data.errors &&
-                      error.data.errors.zip}
+                    {error.data && error.data.errors && error.data.errors.zip}
                   </p>
                 )}
               </div>

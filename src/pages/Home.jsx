@@ -39,7 +39,7 @@ export default function Home() {
   return (
     <Fragment>
       <Banner />
-      <div className="text-center mt-3 space-y-1 px-2 md:px-12">
+      <div className="text-center mt-3 space-y-2 px-2 md:px-12">
         <h1 className="text-3xl font-bold text-light mb-5">
           EXPLORE OUR CATEGORY
         </h1>
@@ -60,9 +60,13 @@ export default function Home() {
               <CardProduct key={product.id} product={product} />
             ))}
         </div>
-
-        <Review reviews={reviews} />
-        <Section />
+        <div>
+       
+          <Review reviews={reviews} />
+        </div>
+        <div className=" pb-5">
+          <Section />
+        </div>
       </div>
     </Fragment>
   );

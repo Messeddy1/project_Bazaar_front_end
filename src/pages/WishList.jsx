@@ -8,6 +8,7 @@ export default function WishList() {
   const [userWishlist, setUserWishlist] = useState([]);
   useEffect(() => {
     document.title = "Favorites - BAZAAR";
+
     if (wishlist) {
       setUserWishlist(wishlist.wishlits[0]?.products);
     }
@@ -21,18 +22,23 @@ export default function WishList() {
     );
 
   return (
-    <div className="min-h-screen p-6  md:px-12 bg-primary ">
-      <h1 className="text-2xl md:text-4xl mb-5 text-white font-bold">My Wishlist</h1>
-      {userWishlist?.length >0 ? (
-        <div className="grid  grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 mb-5">
-            {
-                userWishlist.map((product)=>(
-                    <CardProduct key={product.id} product={product}/>
-                ))
-            }
+    <div className="min-h-screen p-8 md:px-20 bg-gradient-to-br from-primary to-secondary">
+      <h1 className="text-3xl md:text-5xl mb-8 text-secondary font-extrabold tracking-tight drop-shadow-lg">
+        My Wishlist
+      </h1>
+      {userWishlist && userWishlist.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10 mb-8">
+          {userWishlist.map((product) => (
+            <CardProduct key={product.id} product={product} />
+          ))}
         </div>
       ) : (
-        <h2 className="text-center text-secondary font-bold text-xl md:text-3xl">You  Do not Have any Favorites Yet! </h2>
+        <div className="flex flex-col items-center justify-center mt-16">
+          <h2 className="text-secondary font-bold text-2xl md:text-4xl mb-2">
+            You don't have any favorites yet!
+          </h2>
+          <p className="text-white text-lg">Browse products and add them to your wishlist.</p>
+        </div>
       )}
     </div>
   );

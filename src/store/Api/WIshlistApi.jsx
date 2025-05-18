@@ -13,8 +13,8 @@ export const wishlistApi = createApi({
       }
       return headers;
     },
-    tagTypes: ["wishlist"],
   }),
+  tagTypes: ["wishlist"],
 
   endpoints: (builder) => ({
     getWishList: builder.query({
@@ -27,36 +27,41 @@ export const wishlistApi = createApi({
           Accept: "application/json",
         },
       }),
-      invalidatesTags: (result, error, { id }) => [{ type: "wishlist", id }]
+      providesTags: (result) =>
+        result
+          ? [{ type: "wishlist" }]
+          : [],
     }),
     addToWishList: builder.mutation({
-        query: (id) => ({
-          url: `/add-to-wishlist`,
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "X-Requested-With": "XMLHttpRequest",
-            Accept: "application/json",
-          },
-          body: id,
-        }),
-        invalidatesTags: () => [ "wishlist"],
+      query: (id) => ({
+        url: `/add-to-wishlist`,
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+          Accept: "application/json",
+        },
+        body: id,
+      }),
+      invalidatesTags: [{ type: "wishlist" }],
     }),
     removeFromWishList: builder.mutation({
-        query: ({ product_id, wishlist_id }) => ({
-          url: `wishlists/${wishlist_id}/products/${product_id}`,
-          method: "DELETE",
-          credentials: "include",
-          headers: {
-            "X-Requested-With": "XMLHttpRequest",
-            Accept: "application/json",
-          },
-        }),
-        invalidatesTags: (result,error,id)=>[{type:"wishlists",id}]
-    })
+      query: ({ product_id, wishlist_id }) => ({
+        url: `wishlists/${wishlist_id}/products/${product_id}`,
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+          Accept: "application/json",
+        },
+      }),
+      invalidatesTags: [{ type: "wishlist" }],
+    }),
+  }),
+});
 
-    })
-  })
-
-export const {useGetWishListQuery,useAddToWishListMutation,useRemoveFromWishListMutation} =
-wishlistApi;
+export const {
+  useGetWishListQuery,
+  useAddToWishListMutation,
+  useRemoveFromWishListMutation,
+} = wishlistApi;

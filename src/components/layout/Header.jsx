@@ -13,13 +13,21 @@ import CartShoping from "../common/Icons/CartShoping";
 import { useGetcartlistQuery } from "../../store/Api/CartlistApi";
 
 export default function Header() {
+  const { user } = useSelector(selectUser);
   const [isOpen, setIsOpen] = useState(false);
-  const { data: cart } = useGetcartlistQuery();
+  const { data: cart } = useGetcartlistQuery(
+    undefined,
+    {
+      skip: !user,
+      refetchOnMountOrArgChange: true,
+      refetchOnReconnect: true,
+    }
+  );
   const [cartlength, setcartlength] = useState(0);
   const [logout] = useLogoutMutation();
   const dispatch = useDispatch();
   const navigation = useNavigate();
-  const { user } = useSelector(selectUser);
+  
 
   useEffect(() => {
     if (cart) {

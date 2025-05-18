@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
-    baseUrl:`${import.meta.env.VITE_BACK_END_API}/api`,
+    baseUrl: `${import.meta.env.VITE_BACK_END_API}/api`,
     credentials: "include",
     prepareHeaders: (headers, { getState }) => {
       headers.set("Accept", "application/json");
@@ -69,15 +69,27 @@ export const userApi = createApi({
         url: `users?page=${page}`,
         method: "GET",
       }),
-      providesTags: ["users"],
+      providesTags: (result) =>
+        result && result.data
+          ? [
+              ...result.data.map((user) => ({
+                type: "users",
+                id: user.id,
+              })),
+              { type: "users", id: "LIST" },
+            ]
+          : [{ type: "users", id: "LIST" }],
     }),
     updateUserRole: builder.mutation({
-      query: ({ id, ...newRole }) => ({
+      query: ({ id, role }) => ({
         url: `/users/update-role/${id}`,
-        method: "PATCH",
-        body: newRole,
+        method: "put",
+        body: { role },
       }),
-      invalidatesTags: (result, error, { id }) => [{ type: "users", id }],
+      invalidatesTags: (result, error, { id }) => [
+        { type: "users", id },
+        { type: "users", id: "LIST" },
+      ],
     }),
     verifyEmail: builder.mutation({
       query: () => ({

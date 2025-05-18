@@ -21,6 +21,7 @@ import Stars from "../components/common/Icons/Stars";
 import CartShoping from "../components/common/Icons/CartShoping";
 
 const ProductDetails = () => {
+  const { user } = useSelector(selectUser);
   const { id } = useParams();
   const {
     data: productbyId,
@@ -34,13 +35,24 @@ const ProductDetails = () => {
   const [selectedSize, setSelectedSize] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [isDescExpanded, setIsDescExpanded] = useState(false);
-  const { data: wishlist, refetch: refetchWishlist } = useGetWishListQuery();
-  const [addToWishList,{isLoading:wishlistLoading}] = useAddToWishListMutation();
-  const [addToCartlist,{isLoading}] = useAddToCartlistMutation();
-  const { refetch: refetchCartList } = useGetcartlistQuery();
+
+  // Skip API calls if no user is logged in
+  const { data: wishlist, refetch: refetchWishlist } = useGetWishListQuery(undefined, {
+    skip: !user,
+    refetchOnMountOrArgChange: true
+  });
+
+  const [addToWishList, { isLoading: wishlistLoading }] = useAddToWishListMutation();
+  const [addToCartlist, { isLoading }] = useAddToCartlistMutation();
+  
+  const { refetch: refetchCartList } = useGetcartlistQuery(undefined, {
+    skip: !user,
+    refetchOnMountOrArgChange: true
+  });
+
   const [userWishlist, setUserWishlist] = useState([]);
   const navigate = useNavigate();
-  const { user } = useSelector(selectUser);
+
   useEffect(() => {
     if (wishlist) {
       setUserWishlist(wishlist);
@@ -60,15 +72,19 @@ const ProductDetails = () => {
         toast.error("Please select a color");
         return;
       }
-        }
-        if (oneProduct.sizes.length > 0 ) {
-          if (!selectedSize) {
-            toast.error("Please select a size");
-            return;
-          }
-
-        }
-    const cart = { quantity: quantity, product_id: id, color_id:selectedColor, size_id:selectedSize};
+    }
+    if (oneProduct.sizes.length > 0) {
+      if (!selectedSize) {
+        toast.error("Please select a size");
+        return;
+      }
+    }
+    const cart = {
+      quantity: quantity,
+      product_id: id,
+      color_id: selectedColor,
+      size_id: selectedSize,
+    };
     try {
       const res = await addToCartlist(cart).unwrap();
       await refetchCartList();
@@ -76,7 +92,6 @@ const ProductDetails = () => {
     } catch (error) {
       toast.error(error.data.message);
       console.log(error);
-      
     }
   };
 
@@ -129,7 +144,7 @@ const ProductDetails = () => {
   }
 
   return (
-    <div className="max-w-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-5 bg-primary text-secondary min-h-screen">
+    <div className="max-w-screen mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-5 text-secondary min-h-screen">
       <div className="flex flex-col lg:flex-row gap-8 bg-white p-5 rounded-md shadow-lg text-primary">
         <div className="lg:w-2/3">
           <div className="relative h-96 lg:h-[500px] overflow-hidden rounded-lg ">
@@ -169,7 +184,9 @@ const ProductDetails = () => {
           <p className="mt-4 text-lg text-secondary">
             {oneProduct && oneProduct.category && oneProduct.category.name}
           </p>
-          <h1 className="text-3xl font-bold text-secondary">{oneProduct.name}</h1>
+          <h1 className="text-3xl font-bold text-secondary">
+            {oneProduct.name}
+          </h1>
           <div className="mt-4">
             <div className="flex items-center">
               <span className="text-2xl font-bold text-secondary">
@@ -269,16 +286,14 @@ const ProductDetails = () => {
                 }`}
                 disabled={oneProduct.quantity <= 0 || isLoading}
               >
-                  {
-                    isLoading ? (
-                      <Spinner spinnerClassName={"w-4 h-4"} />
-                    ) : (
-                      <Fragment>
-                      {oneProduct.quantity > 0 ? "Add to Cart" : "Out of Stock"}{" "}
-                      <CartShoping className={"text-2xl"} />
-                      </Fragment>
-                    )
-                  }
+                {isLoading ? (
+                  <Spinner spinnerClassName={"w-4 h-4"} />
+                ) : (
+                  <Fragment>
+                    {oneProduct.quantity > 0 ? "Add to Cart" : "Out of Stock"}{" "}
+                    <CartShoping className={"text-2xl"} />
+                  </Fragment>
+                )}
               </button>
             </div>
 
@@ -290,10 +305,9 @@ const ProductDetails = () => {
                 onClick={(e) => handaleClick(oneProduct.id, e)}
                 className={`flex-1 flex items-center bg-secondary  text-center justify-center py-3 px-8 rounded-md border border-secondary cursor-pointer`}
               >
-              {
-                wishlistLoading ? (
+                {wishlistLoading ? (
                   <Spinner spinnerClassName={"w-4 h-4"} />
-                ) :      isProductInWishList(oneProduct.id) ? (
+                ) : isProductInWishList(oneProduct.id) ? (
                   <Fragment>
                     <span className="text-sm me-2 font-medium text-primary">
                       Remove from Wishlist
@@ -311,7 +325,6 @@ const ProductDetails = () => {
                     ></i>
                   </Fragment>
                 )}
-              
               </button>
             </div>
           </div>
@@ -336,10 +349,15 @@ const ProductDetails = () => {
         <ReviewForm onSubmit={handelSubmit} />
         {oneProduct.reviews && oneProduct.reviews.length > 0 && (
           <Fragment>
-            <h2 className="text-2xl font-bold text-secondary">Customer Reviews</h2>
+            <h2 className="text-2xl font-bold text-secondary">
+              Customer Reviews
+            </h2>
             <div className="mt-6 space-y-6">
               {oneProduct.reviews.map((review) => (
-                <div key={review.id} className="border-b bg-secondary rounded-md shadow-2xl p-6">
+                <div
+                  key={review.id}
+                  className="border-b bg-secondary rounded-md shadow-2xl p-6"
+                >
                   <div className="flex items-center">
                     <div className="flex items-center">
                       {[...Array(5)].map((_, i) => (

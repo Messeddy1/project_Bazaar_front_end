@@ -8,8 +8,17 @@ import {
 import { useEffect, useState } from "react";
 import Image from "../components/ui/Image";
 import { toast } from "react-toastify";
+import { useSelector } from "react-redux";
+import { selectUser } from "../store/AuthSlice";
 export default function CartList() {
-  const { data: cart, refetch } = useGetcartlistQuery();
+    const { user } = useSelector(selectUser);
+  const { data: cart, refetch } = useGetcartlistQuery(
+    undefined,
+    { skip: !user,
+      refetchOnMountOrArgChange: true,
+      refetchOnReconnect: true,
+     }
+  );
   const [updateCartlist] = useUpdateCartlistMutation();
   const [removeFrocartlist] = useRemoveFrocartlistMutation();
   const [cartList, setCartList] = useState([]);
@@ -35,7 +44,7 @@ export default function CartList() {
 
     try {
       await updateCartlist(cart).unwrap();
-      await refetch();
+      // await refetch();
     } catch (error) {
       toast.error("Failed to update Your Cart");
     }
@@ -61,7 +70,7 @@ export default function CartList() {
                 </small>
               </div>
               <div className="">
-                <ul className="   bg-white">
+                <ul className="  bg-white">
                   {cartList.length > 0 ? (
                     cartList.map((item) => (
                       <li className=" clearfix flex flex-col md:flex-row items-start md:items-center p-4 border-b last:border-b-0" key={item.id}>

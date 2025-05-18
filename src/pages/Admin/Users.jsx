@@ -47,14 +47,14 @@ export default function Users() {
   };
   const handleCloseModal = () => {
     setIsRoleModalOpen(false);
+    setSelectedUserId(null);
   };
   const handleRoleChange = async (newRole) => {
     try {
-      await updateUserRole({ newRole });
-      toast.success("Role changed");
+    const result =   await updateUserRole({ id: selectedUserId, role:newRole });
+    toast.success(result.data.message);
     } catch (error) {
-      toast.error("somthing wrong!");
-      console.error(error);
+      toast.error("somthing wrong!",error);
     }
   };
 

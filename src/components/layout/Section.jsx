@@ -2,56 +2,48 @@
 
 export default function Section() {
   return (
-    <div className=" py-10">
-      <div className="container mx-auto flex flex-wrap justify-center items-start gap-16 md:gap-24">
-        <div className="flex flex-col items-center">
-          <div className="text-3xl text-primary px-6 py-3 rounded-sm bg-secondary ">
-            {
-              // <Truck className="h-6 w-6 text-amber-300" />
-            }
-            <i className="fa-solid fa-truck-fast"></i>
-          </div>
-          <p className="text-slate-700 text-sm font-medium text-center max-w-[100px]">
-            Fast & Free Shipping
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center">
-          <div className="text-3xl text-primary px-6 py-3 rounded-sm bg-secondary ">
-            {
-              // <Shield className="h-6 w-6 text-amber-300" />
-            }{" "}
-            <i className="fa-solid fa-shield"></i>
-          </div>
-          <p className="text-slate-700 text-sm font-medium text-center max-w-[100px]">
-            Secure Transactions
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center">
-          <div className="text-3xl text-primary px-6 py-3 rounded-sm bg-secondary ">
-            {
-              // <Wallet className="h-6 w-6 text-amber-300" />
-            }{" "}
-            <i className="fa-solid fa-wallet"></i>
-          </div>
-          <p className="text-slate-700 text-sm font-medium text-center max-w-[100px]">
-            Easy Payment Options
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center">
-          <div className="text-3xl text-primary px-6 py-3 rounded-sm bg-secondary ">
-            {
-              // <Award className="h-6 w-6 text-amber-300" />
-            }
-            <i className="fa-solid fa-award"></i>
-          </div>
-          <p className="text-slate-700 text-sm font-medium text-center max-w-[100px]">
-            Quality Guarantee
-          </p>
-        </div>
+    
+  <div className="py-16 bg-white/70 backdrop-blur-md rounded-lg">
+  <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 px-4">
+    
+    <div className="flex flex-col items-center text-center">
+      <div className="bg-secondary text-primary p-5 rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+        <i className="fa-solid fa-truck-fast text-4xl"></i>
       </div>
+      <p className="mt-4 text-slate-800 text-base font-medium">
+        Fast & Free Shipping
+      </p>
     </div>
+
+    <div className="flex flex-col items-center text-center">
+      <div className="bg-secondary text-primary p-5 rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+        <i className="fa-solid fa-shield text-4xl"></i>
+      </div>
+      <p className="mt-4 text-slate-800 text-base font-medium">
+        Secure Transactions
+      </p>
+    </div>
+
+    <div className="flex flex-col items-center text-center">
+      <div className="bg-secondary text-primary p-5 rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+        <i className="fa-solid fa-wallet text-4xl"></i>
+      </div>
+      <p className="mt-4 text-slate-800 text-base font-medium">
+        Easy Payment Options
+      </p>
+    </div>
+
+    <div className="flex flex-col items-center text-center">
+      <div className="bg-secondary text-primary p-5 rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+        <i className="fa-solid fa-award text-4xl"></i>
+      </div>
+      <p className="mt-4 text-slate-800 text-base font-medium">
+        Quality Guarantee
+      </p>
+    </div>
+
+  </div>
+</div>
+
   );
 }
