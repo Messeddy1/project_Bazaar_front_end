@@ -39,22 +39,9 @@ export default function Review({ reviews }) {
 
   return (
     <section className="relative overflow-hidden py-24">
-      {/* Background with enhanced blur effect */}
-      <div className="fixed inset-0 -z-10">
-        <div 
-          className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-light/5"
-          style={{ backdropFilter: 'blur(100px)' }}
-        />
-        
-        {/* Animated gradient orbs */}
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-primary/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"/>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-secondary/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"/>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-light/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"/>
-      </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header with glass effect */}
-        <div className="mx-auto max-w-2xl text-center mb-16 p-8 rounded-2xl bg-white/30 backdrop-blur-lg shadow-lg">
+        <div className="mx-auto max-w-2xl text-center mb-16 p-8 rounded-2xl bg-white/70 backdrop-blur-lg shadow-lg">
           <p className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
             Read trusted reviews from our customers
           </p>
@@ -62,8 +49,6 @@ export default function Review({ reviews }) {
             Discover what our community has to say about their shopping experience
           </p>
         </div>
-
-        {/* Review Grid */}
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {reviews.map((review, index) => (
             <div 
@@ -77,8 +62,6 @@ export default function Review({ reviews }) {
             </div>
           ))}
         </div>
-
-        {/* Review Stats with enhanced glass effect */}
         <div className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat, index) => (
             <div 

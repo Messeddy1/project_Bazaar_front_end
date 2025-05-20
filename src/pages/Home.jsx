@@ -52,9 +52,9 @@ export default function Home() {
               <CardCategory key={category.id} category={category} />
             ))}
         </div>
-             <div className="mx-auto max-w-2xl text-center mb-16 p-8 rounded-2xl bg-white/70 backdrop-blur-lg shadow-lg">
+        <div className="mx-auto max-w-2xl text-center mb-16 p-8 rounded-2xl bg-white/70 backdrop-blur-lg shadow-lg">
           <p className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-           Feauterd Products
+            Feauterd Products
           </p>
         </div>
         <div className="grid grid-cols-1  gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 mb-5">

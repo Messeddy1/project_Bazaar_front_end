@@ -149,6 +149,7 @@ const CardProduct = ({ product }) => {
       {/* Wishlist button */}
       <button
         type="button"
+        disabled={wishlistLoading}
         value={isProductInWishList(product.id) ? "remove" : "add"}
         onClick={() => handaleClick(product.id)}
         className="absolute top-20 left-4 p-3 rounded-full bg-white/90 backdrop-blur-sm 
