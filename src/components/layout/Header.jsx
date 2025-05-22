@@ -15,17 +15,14 @@ import { useGetcartlistQuery } from "../../store/Api/CartlistApi";
 export default function Header() {
   const { user } = useSelector(selectUser);
   const [isOpen, setIsOpen] = useState(false);
-  const { data: cart } = useGetcartlistQuery(
-    undefined,
-    {
-      skip: !user,
-    }
-  );
+  const { data: cart } = useGetcartlistQuery(undefined, {
+    skip: !user,
+  });
+
   const [cartlength, setcartlength] = useState(0);
   const [logout] = useLogoutMutation();
   const dispatch = useDispatch();
   const navigation = useNavigate();
-  
 
   useEffect(() => {
     if (cart) {
@@ -71,7 +68,7 @@ export default function Header() {
             </div>
           </NavLink>
 
- {/* Toggle Button (Mobile) */}
+          {/* Toggle Button (Mobile) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             type="button"
@@ -82,7 +79,7 @@ export default function Header() {
         </div>
 
         {/* Right Section */}
-   <div className="flex flex-col md:flex-row md:items-center md:space-x-8 w-full md:w-auto">
+        <div className="flex flex-col md:flex-row md:items-center md:space-x-8 w-full md:w-auto">
           <div
             className={`${
               isOpen ? "flex" : "hidden"

@@ -14,6 +14,8 @@ Review.propTypes = {
 };
 
 export default function Review({ reviews }) {
+  console.log(reviews);
+  
   const stats = [
     {
       label: "Total Reviews",
@@ -25,7 +27,7 @@ export default function Review({ reviews }) {
     },
     {
       label: "Products Reviewed",
-      value: reviews?.length ? new Set(reviews.map(review => review.product.id)).size : 0
+      value: reviews?.length ? new Set(reviews.map(review => review.product_id)).size : 0
     },
     {
       label: "Happy Customers",

@@ -55,7 +55,7 @@ export default function Login() {
           placeholder="Enter email"
         />
         {
-          isError && error.email && (
+         ( isError && error) && (
           <p className="text-sm text-red-500">{error.email}</p>
         )
       }
@@ -108,7 +108,7 @@ export default function Login() {
             )}
           </button>
         </div>
-        {isError && error.password && (
+        {(isError && error )&& (
           <p className="text-sm text-red-500">{error.password}</p>
         )}
       </div>

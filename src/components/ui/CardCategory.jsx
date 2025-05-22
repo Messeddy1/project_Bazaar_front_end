@@ -11,6 +11,8 @@ CardCategory.propTypes = {
 };
 
 export default function CardCategory({ category }) {
+
+  
   return (
     <Link
       to={`/store?category=${category.id}`}
