@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
 
+import ImageCategory from "./ImageCategory";
 CardCategory.propTypes = {
   category: PropTypes.shape({
     id: PropTypes.number.isRequired,
@@ -23,10 +24,10 @@ export default function CardCategory({ category }) {
 
       {/* Image container with zoom effect */}
       <div className="relative h-72 overflow-hidden">
-        <img
-          alt={category.name}
-          src={category.photo}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        <ImageCategory
+        source={category.photo}
+        altitude={category.name}
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
         {/* Enhanced gradient overlay for better text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />

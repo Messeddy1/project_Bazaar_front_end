@@ -7,6 +7,7 @@ import {
 import { lazy, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Spinner from "../../components/ui/Spinner";
+import ImageCategory from "../../components/ui/ImageCategory";
 
 export default function EditCegory() {
   const { id } = useParams();
@@ -88,10 +89,10 @@ export default function EditCegory() {
             onChange={handleFileChange}
           />
           {previewImage && (
-            <img
-              onLoad={lazy}
-              src={previewImage}
-              alt={`Preview ${previewImage}`}
+            <ImageCategory
+
+              source={previewImage}
+              altitude={`Preview ${previewImage}`}
               className="w-42 object-cover rounded-lg mt-5 border border-primary"
             />
           )}

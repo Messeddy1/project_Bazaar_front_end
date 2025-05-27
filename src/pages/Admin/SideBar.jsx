@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-
+import logo from "/src/assets/images/logo.webp"
 export default function SideBar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -42,7 +42,7 @@ export default function SideBar() {
         <div className="h-full px-6 py-10 overflow-y-auto flex flex-col gap-8">
           <div className="flex items-center gap-3 mb-6">
             <img
-              src="/src/assets/images/logo.webp"
+              src={logo}
               alt="Logo"
               className="w-12 h-12 rounded-full shadow-md border-2 border-white"
             />

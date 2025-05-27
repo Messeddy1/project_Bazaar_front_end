@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 import Trash from "../../components/common/Icons/Trash";
 import Edit from "../../components/common/Icons/Edit";
 import FormContianer from "../../components/ui/FormContianer";
+import ImageCategory from "../../components/ui/ImageCategory";
 
 export default function Category() {
   const { data: category, refetch } = useGetCategoryQuery();
@@ -123,11 +124,10 @@ export default function Category() {
                         {category.description || <span className="italic text-gray-400">undefined</span>}
                       </td>
                       <td className="px-6 py-4">
-                        <img
-                          onLoad={lazy}
+                        <ImageCategory
                           className="w-16 h-16 object-cover rounded-lg border border-gray-200 shadow"
-                          src={category.photo}
-                          alt={category.photo}
+                          source={category.photo}
+                          altitude={category.name}
                         />
                       </td>
                       <td className="px-6 py-4 text-gray-500">
@@ -190,10 +190,9 @@ export default function Category() {
                   onChange={handleFileChange}
                 />
                 {previewImage && (
-                  <img
-                    onLoad={lazy}
-                    src={previewImage}
-                    alt={`Preview ${previewImage}`}
+                  <ImageCategory
+                    source={previewImage}
+                    altitude={`Preview ${previewImage}`}
                     className="w-32 h-32 object-cover rounded-lg border border-[#d4a373] mt-3 shadow"
                   />
                 )}

@@ -50,7 +50,8 @@ const CardProduct = ({ product }) => {
       await addToWishList(formdata);
       await refetch();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Something went wrong" + error);
+
     }
   };
 

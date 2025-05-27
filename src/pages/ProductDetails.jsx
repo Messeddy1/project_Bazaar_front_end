@@ -399,12 +399,12 @@ const ProductDetails = () => {
                       <div className="flex items-center gap-4 mb-4">
                         <div className="w-10 h-10 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center">
                           <span className="text-primary font-medium">
-                            { user ? review.user.first_name.charAt(0): "U"} 
+                            { user ? review.user?.first_name.charAt(0): "U"} 
                           </span>
                         </div>
                         <div>
                           <p className="font-medium text-gray-900">
-                                 { user ? review.user.first_name: "Unknown"}
+                                 { user ? review.user?.first_name: "Unknown"}
                           </p>
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (
