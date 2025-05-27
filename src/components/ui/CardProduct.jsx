@@ -2,7 +2,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import SaveTage from "./SaveTage";
 import SoldOutTag from "./SoldOutTag";
-import Heart from "../common/Icons/heart";
+
 import { useEffect, useState } from "react";
 import Image from "./Image";
 import Stars from "../common/Icons/Stars";
@@ -14,6 +14,7 @@ import Spinner from "./Spinner";
 import { useSelector } from "react-redux";
 import { selectUser } from "../../store/AuthSlice";
 import { toast } from "react-toastify";
+import Heart from "../common/Icons/Heart";
 
 const CardProduct = ({ product }) => {
   const { user } = useSelector(selectUser);
