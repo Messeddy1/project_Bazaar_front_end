@@ -7,10 +7,10 @@ import { removeToken, selectUser } from "../../store/AuthSlice";
 import { toast } from "react-toastify";
 import Chart from "../common/Icons/Chart";
 import Profile from "../common/Icons/Profile";
-import Heart from "../common/Icons/heart";
 import AngleDown from "../common/Icons/AngleDown";
 import CartShoping from "../common/Icons/CartShoping";
 import { useGetcartlistQuery } from "../../store/Api/CartlistApi";
+import Heart from "../common/Icons/Heart";
 
 export default function Header() {
   const { user } = useSelector(selectUser);
