@@ -31,7 +31,7 @@ export default function Login() {
       navigation("/");
       toast.success("Login successful");
     } catch (error) {
-      setError(error.data.errors);
+      setError(error.data?.errors);
       toast.error("Login failed");
     }
   };

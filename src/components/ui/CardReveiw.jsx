@@ -12,8 +12,8 @@ export default function CardReveiw({ review }) {
         {/* Product Image with overlay */}
         <div className="aspect-[16/9] overflow-hidden rounded-xl relative">
           <Image
-            source={review.product.images[0].images}
-            altitude={review.product.name}
+            source={review.product?.images[0]?.images}
+            altitude={review.product?.name}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -61,7 +61,7 @@ export default function CardReveiw({ review }) {
         {/* Product Name Badge */}
         <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1 rounded-full shadow-lg">
           <p className="text-sm font-medium text-gray-700">
-            {review.product.name}
+            {review.product?.name}
           </p>
         </div>
       </div>

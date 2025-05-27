@@ -1,21 +1,7 @@
 /* eslint-disable react/prop-types */
 import CardReview from "../ui/CardReveiw";
-import PropTypes from 'prop-types';
-
-Review.propTypes = {
-  reviews: PropTypes.arrayOf(
-    PropTypes.shape({
-      rating: PropTypes.number.isRequired,
-      comment: PropTypes.string.isRequired,
-      product: PropTypes.object.isRequired,
-      user: PropTypes.object
-    })
-  ).isRequired
-};
 
 export default function Review({ reviews }) {
-  console.log(reviews);
-  
   const stats = [
     {
       label: "Total Reviews",

@@ -4,20 +4,17 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: {
-    port: 3000,
-    proxy: {
-      "/api": {
-        target: "http://127.0.0.1:8000",
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      },
-    //   "/sanctum": {
-    //     target: "http://127.0.0.1:8000",
-    //     changeOrigin: true,
-    //     secure: false,
-    //   },
+server: {
+  port: 3000,
+  proxy: {
+    "/api": {
+      target: "https://bazaar-api.wuaze.com",
+      changeOrigin: true,
+      secure: false,
+      ws: true,
+      rewrite: path => path.replace(/^\/api/, ""),
     },
   },
+},
+
 });

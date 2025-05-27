@@ -32,7 +32,7 @@ export default function Register() {
       navigation("/login");
       toast.success("Registration successful");
     } catch (error) {
-      setError(error.data.errors);
+      setError(error?.data?.errors);
       toast.error("Registration failed");
     }
   };
@@ -56,7 +56,7 @@ export default function Register() {
                 name="first_name"
                 onChange={handleChange}
               />
-              {isError && error.first_name && (
+              {isError && error && (
                 <p className="text-sm text-red-500">{error.first_name}</p>
               )}
             </div>
@@ -68,7 +68,7 @@ export default function Register() {
                 className="w-full rounded-lg border-secondary p-4 pe-12 text-sm shadow-xs"
                 placeholder="Last Name"
               />
-              {isError && error.last_name && (
+              {isError && error && (
                 <p className="text-sm text-red-500">{error.last_name}</p>
               )}
             </div>
@@ -81,7 +81,7 @@ export default function Register() {
               name="email"
               onChange={handleChange}
             />
-            {isError && error.email && (
+            {isError && error && (
               <p className="text-sm text-red-500">{error.email}</p>
             )}
           </div>
@@ -132,7 +132,7 @@ export default function Register() {
                 )}
               </button>
             </div>
-            {isError && error.password && (
+            {isError && error && (
               <p className="text-sm text-red-500">{error.password}</p>
             )}
           </div>
