@@ -7,11 +7,13 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://bazaar.sc2kiju5419.universe.wf",
+        // Proxy requests to the backend server
+        target: "http://localhost:8000",
+        
         changeOrigin: true,
         secure: false,
         ws: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        // rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
   },
