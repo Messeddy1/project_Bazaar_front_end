@@ -8,10 +8,8 @@ import { useGetCategoryQuery } from "../store/Api/Admin/CategoryApi";
 import Spinner from "../components/ui/Spinner";
 import { useGetFeauterdProductsQuery } from "../store/Api/Admin/ProductsApi";
 import { useGetReviewsQuery } from "../store/Api/ReviewsApi";
-import { getCsrfToken } from "../store/Axios/Axios";
 
 export default function Home() {
-
   const { data: allcategory, isLoading } = useGetCategoryQuery();
   const { data: feauterd } = useGetFeauterdProductsQuery();
   const { data: review } = useGetReviewsQuery();
