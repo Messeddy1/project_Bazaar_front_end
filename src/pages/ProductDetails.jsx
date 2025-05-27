@@ -5,7 +5,7 @@ import {
   useAddToWishListMutation,
   useGetWishListQuery,
 } from "../store/Api/WIshlistApi";
-import Heart from "../components/common/Icons/heart";
+
 import ReviewForm from "../components/ui/ReviewForm";
 import { useSelector } from "react-redux";
 import { selectUser } from "../store/AuthSlice";
@@ -19,6 +19,7 @@ import {
 import { toast } from "react-toastify";
 import Stars from "../components/common/Icons/Stars";
 import CartShoping from "../components/common/Icons/CartShoping";
+import Heart from "../components/common/Icons/Heart";
 
 const ProductDetails = () => {
   const { user } = useSelector(selectUser);
