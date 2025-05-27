@@ -19,7 +19,6 @@ export default function Home() {
   const [category, setcategory] = useState([]);
   const [reviews, setReviews] = useState([]);
   useEffect(() => {
-    getCsrfToken()
     document.title = "Home - BAZAAR";
     if (review) {
       setReviews(review.Reviews);
