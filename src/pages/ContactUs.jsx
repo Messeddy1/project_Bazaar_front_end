@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import Banner from "../components/layout/Banner";
 import axios from "axios";
+import contact_photo from "/src/assets/images/contact photo.jpg";
 import { toast } from "react-toastify";
 
 const ContactUs = () => {
@@ -103,7 +104,7 @@ const ContactUs = () => {
             <div className="absolute -inset-4 bg-gradient-to-tr from-secondary/30 via-primary/40 to-indigo-200 rounded-3xl blur-2xl opacity-60 animate-pulse"></div>
             <img
            
-              src="/src/assets/images/vecteezy_male-customer-support-phone-operator-with-headset-working_7620779.jpg"
+              src={contact_photo}
               alt="Contact Us"
               className="relative rounded-3xl w-full h-full object-cover border-4 border-white shadow-2xl"
             />

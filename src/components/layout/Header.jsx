@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useLogoutMutation } from "../../store/Api/AuthApi";
 import Button from "../ui/Button";
+import logo from "/src/assets/images/logo.webp";
 import { useDispatch, useSelector } from "react-redux";
 import { removeToken, selectUser } from "../../store/AuthSlice";
 import { toast } from "react-toastify";
@@ -39,6 +40,7 @@ export default function Header() {
       toast.success("Logged out successfully");
     } catch (error) {
       toast.error("Logout failed. Please try again.");
+      console.log(error);
     }
   };
   return (
@@ -53,7 +55,7 @@ export default function Header() {
             className="flex items-center space-x-3 rtl:space-x-reverse"
           >
             <img
-              src="/src/assets/images/logo.webp"
+              src={logo}
               className="h-14 w-14 rounded-full shadow-md border-2 border-primary object-cover"
               alt="Logo"
               loading="lazy"
