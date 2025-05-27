@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://bazaar-api.wuaze.com",
+        target: "http://bazaar.sc2kiju5419.universe.wf",
         changeOrigin: true,
         secure: false,
         ws: true,
