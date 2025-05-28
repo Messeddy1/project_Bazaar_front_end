@@ -27,7 +27,6 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await getCsrfToken()
       const response = await login(form).unwrap();
       dispatch(setUser(response));
       navigation("/");
