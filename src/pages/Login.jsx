@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { selectUser, setUser } from "../store/AuthSlice";
 import Spinner from "../components/ui/Spinner";
 import { toast } from "react-toastify";
+import { getCsrfToken } from "../store/Axios/Axios";
 
 export default function Login() {
   const [form, setform] = useState({});
@@ -26,6 +27,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      await getCsrfToken()
       const response = await login(form).unwrap();
       dispatch(setUser(response));
       navigation("/");
