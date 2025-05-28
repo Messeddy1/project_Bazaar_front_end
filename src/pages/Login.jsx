@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { selectUser, setUser } from "../store/AuthSlice";
 import Spinner from "../components/ui/Spinner";
 import { toast } from "react-toastify";
-import { getCsrfToken } from "../store/Axios/Axios";
 
 export default function Login() {
   const [form, setform] = useState({});
