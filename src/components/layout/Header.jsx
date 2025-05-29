@@ -19,11 +19,15 @@ export default function Header() {
   const { data: cart } = useGetcartlistQuery(undefined, {
     skip: !user,
   });
-
+  const [open, setOpen] = useState(false);
   const [cartlength, setcartlength] = useState(0);
   const [logout] = useLogoutMutation();
   const dispatch = useDispatch();
   const navigation = useNavigate();
+
+  const toggleMenu = () => {
+    setOpen((prev) => !prev);
+  };
 
   useEffect(() => {
     if (cart) {
@@ -150,58 +154,63 @@ export default function Header() {
             </ul>
             {user && (
               <div className="flex items-center mt-3 md:mt-0 space-x-4">
-                <div className="group relative cursor-pointer">
-                  <div className="flex items-center bg-primary px-5 py-2 rounded-full shadow hover:bg-secondary transition">
+                <div className="relative cursor-pointer">
+                  <div
+                    onClick={toggleMenu}
+                    className="flex items-center bg-primary px-5 py-2 rounded-full shadow hover:bg-secondary transition"
+                  >
                     <span className="text-light text-sm me-2 font-semibold capitalize">
                       {user.first_name}
                     </span>
                     <AngleDown />
                   </div>
-                  <ul className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute  z-50 w-52 flex-col bg-light text-dark py-3 px-2 shadow-2xl rounded-xl mt-2 transition-all duration-200">
-                    {user.role === "admin" && (
+
+                  {open && (
+                    <ul className="absolute z-50 w-52 flex-col bg-light text-dark py-3 px-2 shadow-2xl rounded-xl mt-2 transition-all duration-200">
+                      {user.role === "admin" && (
+                        <li>
+                          <Link
+                            to={"/dashboard"}
+                            className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
+                          >
+                            <Chart className="me-2" />
+                            Dashboard
+                          </Link>
+                        </li>
+                      )}
                       <li>
                         <Link
-                          to={"/dashboard"}
+                          to="/profile"
                           className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
                         >
-                          <Chart className="me-2" />
-                          Dashboard
+                          <Profile className="me-2" />
+                          Profile
                         </Link>
                       </li>
-                    )}
-                    <li>
-                      <Link
-                        to="/profile"
-                        className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
-                      >
-                        <Profile className="me-2" />
-                        Profile
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        to="/wishlist"
-                        className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
-                      >
-                        <Heart className="me-2" />
-                        Favorites
-                      </Link>
-                    </li>
-                    <li>
-                      <Button
-                        type={"button"}
-                        onClick={Logout}
-                        text={"Log out"}
-                        className="px-4 w-full cursor-pointer block py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-light text-sm mt-2 hover:scale-105 transition"
-                      />
-                    </li>
-                  </ul>
+                      <li>
+                        <Link
+                          to="/wishlist"
+                          className="flex items-center px-4 py-2 rounded-lg hover:bg-primary hover:text-light transition"
+                        >
+                          <Heart className="me-2" />
+                          Favorites
+                        </Link>
+                      </li>
+                      <li>
+                        <Button
+                          type={"button"}
+                          onClick={Logout}
+                          text={"Log out"}
+                          className="px-4 w-full cursor-pointer block py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-light text-sm mt-2 hover:scale-105 transition"
+                        />
+                      </li>
+                    </ul>
+                  )}
                 </div>
+
                 <Link to={"/cartlist"}>
                   <CartShoping
-                    className={
-                      "text-3xl text-primary me-2 cursor-pointer hover:text-secondary transition"
-                    }
+                    className="text-3xl text-primary me-2 cursor-pointer hover:text-secondary transition"
                     number={cartlength}
                   />
                 </Link>
