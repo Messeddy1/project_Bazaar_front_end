@@ -73,7 +73,7 @@ export default function TableProduct({products=[],openModal,currentPage,lastPage
                   View Images
                 </Link>
               </td>
-              <td className="px-6 py-4">{product.category.name}</td>
+              <td className="px-6 py-4">{product?.category?.name}</td>
               <td className="px-6 py-4">
                 {moment(product.created_at).format("YYYY-MM-DD HH:mm:ss")}
               </td>

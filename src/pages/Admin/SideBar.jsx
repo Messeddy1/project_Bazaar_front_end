@@ -24,7 +24,7 @@ export default function SideBar() {
       >
         <button
           type="button"
-          className="absolute top-6 -right-8 transition-all duration-300 ease-in-out z-50 flex items-center justify-center p-3 text-primary bg-white hover:bg-primary hover:text-white border-2 border-primary rounded-full shadow-lg"
+          className={`absolute top-6 transition-all duration-300 ease-in-out z-50 flex items-center justify-center p-3 text-primary bg-white hover:bg-primary hover:text-white border-2 border-primary rounded-full shadow-lg ${isSidebarOpen ? "-right-1 ":"-right-12"}`}
         >
           <svg
             className="w-7 h-7"

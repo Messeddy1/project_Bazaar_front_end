@@ -109,7 +109,7 @@ export default function CartList() {
                           <div className="cart_item_name mb-2 md:mb-0 md:ml-6">
                             <div className="text-gray-500">Name</div>
                             <div className="text-lg">{item.product.name}</div>
-                            <div className="text-xs text-gray-400">{item.product.category.name}</div>
+                            <div className="text-xs text-gray-400">{item.product?.category?.name}</div>
                           </div>
                           {item.color && (
                             <div className="mb-2 md:mb-0 md:ml-6">

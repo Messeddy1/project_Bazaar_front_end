@@ -16,7 +16,7 @@ export default function App() {
     <Router>
         <ToastContainer position="top-right" autoClose={2000} />
       <Header />
-      <div className="bg-gradient-to-br from-primary to-secondary/80 md:container mx-auto">
+      <div className="bg-gradient-to-br from-primary to-secondary/80">
         <AppRoutes user={user} />
       </div>
       <Footer />
