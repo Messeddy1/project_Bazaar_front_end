@@ -11,6 +11,7 @@ import { useGetCategoryQuery } from "../../store/Api/Admin/CategoryApi";
 function SortDropdown({ onSortChange, initialCategory = "" }) {
   const [categories, setCategories] = useState([]);
   const [sortFields, setSortFields] = useState([]);
+  const [isOpen,setIsOpen]=useState(false)
   const [sortCategory, setSortCategory] = useState(initialCategory);
   const [sortOrder, setSortOrder] = useState("asc");
 
@@ -50,12 +51,14 @@ function SortDropdown({ onSortChange, initialCategory = "" }) {
     setSortOrder(newOrder);
     onSortChange(sortFields, newOrder, sortCategory);
   };
-
+  const handleOpen =()=>{
+    setIsOpen(!isOpen)
+  }
   return (
     <div className="relative z-20">
       <form className="max-w-xs w-full mx-auto">
         <div className="group relative">
-          <div className="flex items-center justify-between space-x-2 rounded-lg bg-white shadow-md hover:shadow-lg transition-shadow duration-300 px-4 py-3 cursor-pointer border border-gray-100">
+          <div onClick={handleOpen} className="flex items-center justify-between space-x-2 rounded-lg bg-white shadow-md hover:shadow-lg transition-shadow duration-300 px-4 py-3 cursor-pointer border border-gray-100">
             <span className="font-medium text-gray-700 flex items-center gap-2">
               <i className="fa-solid fa-filter text-primary/80"></i>
               <span>Filters</span>
@@ -63,7 +66,7 @@ function SortDropdown({ onSortChange, initialCategory = "" }) {
             <i className="fa-solid fa-chevron-down text-primary/80 group-hover:rotate-180 transition-transform duration-300"></i>
           </div>
 
-          <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl py-4 transition-all duration-300 border border-gray-100">
+          <div className={`${isOpen ?"visible opacity-100" :" invisible opacity-0"} group-hover:visible group-hover:opacity-100 absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl py-4 transition-all duration-300 border border-gray-100`}>
             {/* Sort Fields Section */}
             <div className="px-4 mb-4">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
