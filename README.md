@@ -1,8 +1,26 @@
-# React + Vite
+# Bazaar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Boutique en ligne de produits artisanaux marocains. Projet de fin d'études, partie front-end.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Catalogue, recherche, tri et fiche produit avec avis
+- Panier, liste de souhaits et suivi des commandes
+- Paiement par carte avec Stripe
+- Inscription, vérification de l'e-mail et réinitialisation du mot de passe
+- Espace d'administration : produits, catégories, commandes, utilisateurs et statistiques
+
+## Technologies
+
+React, Redux Toolkit (RTK Query), React Router, Tailwind CSS, Stripe, Recharts. Le back-end est une API Laravel avec Sanctum.
+
+## Installation
+
+Copier `.env.example` vers `.env`, renseigner les deux valeurs, puis :
+
+```bash
+npm install
+npm run dev
+```
+
+L'API Laravel doit être disponible à l'adresse indiquée dans `VITE_BACK_END_API`.
